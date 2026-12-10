@@ -96,7 +96,7 @@
 <!-- 7 ÜBER MICH -->
 <section id="about">
   <div class="wrap about">
-    <div class="about-img rv rv-s"><img loading="lazy" width="667" height="1000" src="media/f/BjgLTzUMcqn4k7YJ0w3wwPhGK0s.jpg" alt="Tattoo-Künstlerin Sia von SIA Tattoo, Stuttgart &amp; Ludwigsburg"></div>
+    <div class="about-img rv rv-s"><img loading="lazy" decoding="async" width="667" height="1000" src="media/f/BjgLTzUMcqn4k7YJ0w3wwPhGK0s.jpg" alt="Tattoo-Künstlerin Sia von SIA Tattoo, Stuttgart &amp; Ludwigsburg"></div>
     <div class="about-txt">
       <p class="eyebrow rv">Über mich</p>
       <h2 class="rv">Deine Tätowiererin für Stuttgart</h2>
@@ -216,7 +216,7 @@
 <!-- 10 GUTSCHEIN & RATENZAHLUNG (hell) -->
 <section class="light" id="gutschein">
   <div class="wrap voucher">
-    <div class="voucher-img rv rv-s"><img loading="lazy" src="media/f/RpLN1j5KqoZJl81G6THsmIICk.png" alt="Tattoo-Gutschein von SIA Tattoo Stuttgart"></div>
+    <div class="voucher-img rv rv-s"><img loading="lazy" decoding="async" src="media/f/RpLN1j5KqoZJl81G6THsmIICk.png" alt="Tattoo-Gutschein von SIA Tattoo Stuttgart"></div>
     <div>
       <p class="eyebrow rv">Geschenkidee &amp; Finanzierung</p>
       <h2 class="rv">Tattoo-Gutschein verschenken</h2>
@@ -487,7 +487,7 @@
   /* ---------- Cookie-Einwilligung (vor GTM und Maps) ---------- */
   var CK = "sia_consent_v1", cc = document.getElementById("cc");
   function readC(){ try { return JSON.parse(localStorage.getItem(CK) || "null"); } catch(e){ return null; } }
-  function loadMap(){ var b = document.getElementById("mapBox"); if(!b || b.getAttribute("data-on")) return; b.setAttribute("data-on", "1"); b.innerHTML = '<iframe loading="lazy" title="Karte: SIA Tattoo, Christofstraße 1" src="https://www.google.com/maps?q=Christofstra%C3%9Fe+1,+70806+Kornwestheim&amp;output=embed"></iframe>'; }
+  function loadMap(){ var b = document.getElementById("mapBox"); if(!b || b.getAttribute("data-on")) return; b.setAttribute("data-on", "1"); b.innerHTML = '<iframe loading="lazy" decoding="async" title="Karte: SIA Tattoo, Christofstraße 1" src="https://www.google.com/maps?q=Christofstra%C3%9Fe+1,+70806+Kornwestheim&amp;output=embed"></iframe>'; }
   function loadGTM(){ /* Live-Seite: hier GTM-PWH3SH73 laden. In der Vorschau absichtlich deaktiviert. */ }
   function applyC(c){ if(!c) return; if(c.media) loadMap(); if(c.stat) loadGTM(); }
   function saveC(c){ c.t = Date.now(); try { localStorage.setItem(CK, JSON.stringify(c)); } catch(e){} cc.className = "cc"; applyC(c); }
@@ -534,18 +534,18 @@
   ];
   var sc = document.getElementById("styleCards"), qs = document.getElementById("quickStyles");
   STYLES.slice(0,6).forEach(function(s){
-    var b = el("div", "style-card rv", '<img loading="lazy" alt="' + s.k + ' Tattoo Beispiel" src="' + src(s.img, 600) + '"><span><h3 class="sc-t">' + s.k + ' Tattoo</h3><small>' + s.d + '</small></span>');
+    var b = el("div", "style-card rv", '<img loading="lazy" decoding="async" alt="' + s.k + ' Tattoo Beispiel" src="' + src(s.img, 600) + '"><span><h3 class="sc-t">' + s.k + ' Tattoo</h3><small>' + s.d + '</small></span>');
     b.setAttribute("role", "button"); b.tabIndex = 0;
     b.onclick = function(){ openFunnel({style:s.k}); };
     sc.appendChild(b);
-    var c = el("button", "qs-card", '<span class="qs-img"><img loading="lazy" alt="' + s.k + ' Tattoo" src="' + src(s.img2, 500) + '"></span><span class="qs-t">' + s.k + '</span>'); c.type = "button"; c.onclick = function(){ openFunnel({style:s.k}); }; qs.appendChild(c);
+    var c = el("button", "qs-card", '<span class="qs-img"><img loading="lazy" decoding="async" alt="' + s.k + ' Tattoo" src="' + src(s.img2, 500) + '"></span><span class="qs-t">' + s.k + '</span>'); c.type = "button"; c.onclick = function(){ openFunnel({style:s.k}); }; qs.appendChild(c);
   });
 
   /* ---------- Freie Motive ---------- */
   var SKETCHES = [["Inner Beast","JYPDMYT0EjVuLko9cIvo40PcA.jpg"],["Perception","k0BjZUmG0D9ZwnJj4sXhE0gn7wU.jpg"],["Gaze","xs2qCMxFmOgSVD5ORGFBzzo.jpg"],["Dream Catcher","O8wI1S1Nc7aUmBalyl8Hc8kATro.jpg"],["Peace","iykl81MIuCEYu1V26bzFSNvVQg.jpg"],["Dandelions","iE7Uea6EWe2l7bxzBrS6y34Ht0.jpg"],["Beauty Inside","cDLFWsmKMdzE19o8Jhkj06I1NVw.jpg"],["Choice","nlfn6EkspK7IGrRRpuFQmbzxrWQ.jpg"],["Flame","EL29LXrxszvTA02ycedTaxlOCs.jpg"]];
   var sk = document.getElementById("sketches");
   SKETCHES.forEach(function(s){
-    var card = el("div", "sketch", '<div class="im"><img loading="lazy" alt="Freies Tattoo-Motiv ' + s[0] + '" src="' + src(s[1], 700) + '"><span class="tag">Einmalig</span></div><div class="body"><h3>' + s[0] + '</h3></div>');
+    var card = el("div", "sketch", '<div class="im"><img loading="lazy" decoding="async" alt="Freies Tattoo-Motiv ' + s[0] + '" src="' + src(s[1], 700) + '"><span class="tag">Einmalig</span></div><div class="body"><h3>' + s[0] + '</h3></div>');
     var b = el("button", "btn btn-primary btn-block", "Motiv anfragen");
     b.onclick = function(){ openFunnel({style:"Freies Motiv", motif:s[0]}); };
     card.querySelector(".body").appendChild(b); sk.appendChild(card);
@@ -561,7 +561,7 @@
   var rv = document.getElementById("reviews");
   var rvt = el("div", "rev-track", "");
   [0, 1].forEach(function(copy){ REV.forEach(function(r){
-    var d = el("div", "review", '<img loading="lazy" alt="' + (copy ? "" : "Tattoo der Kundin") + '" src="' + src(r[0], 400) + '"><div class="t"><div class="st">★★★★★</div><p>„' + r[1] + '“</p><small>Kundin · Google</small></div>');
+    var d = el("div", "review", '<img loading="lazy" decoding="async" alt="' + (copy ? "" : "Tattoo der Kundin") + '" src="' + src(r[0], 400) + '"><div class="t"><div class="st">★★★★★</div><p>„' + r[1] + '“</p><small>Kundin · Google</small></div>');
     if(copy) d.setAttribute("aria-hidden", "true");
     rvt.appendChild(d);
   }); });
@@ -605,7 +605,7 @@
   var step = 1, TOTAL = 6;
 
   function optCard(container, label, sub, img, multi, key){
-    var b = el("button", "opt", (img ? '<span class="oi"><img alt="' + label + '" loading="lazy" src="' + src(img, 500) + '" onerror="this.style.display=\'none\'"></span>' : "") + '<span class="ot">' + label + (sub ? "<small>" + sub + "</small>" : "") + "</span>");
+    var b = el("button", "opt", (img ? '<span class="oi"><img alt="' + label + '" loading="lazy" decoding="async" src="' + src(img, 500) + '" onerror="this.style.display=\'none\'"></span>' : "") + '<span class="ot">' + label + (sub ? "<small>" + sub + "</small>" : "") + "</span>");
     b.type = "button"; b.setAttribute("data-v", label);
     b.onclick = function(){
       if(multi){ state[key] = [label]; } else { state[key] = label; }
