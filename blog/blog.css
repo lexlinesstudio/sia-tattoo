@@ -1,0 +1,16 @@
+/* Ratgeber / Blog – ergänzt site.css, nur ältere-iPhone-taugliche Eigenschaften */
+.post-meta{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8b93a3;margin-top:18px;position:relative;z-index:1}
+.post-meta a{color:#8b93a3}
+.post-body{max-width:680px}
+.post-body h2{font-size:28px;margin:52px auto 18px}
+.post-body h2:first-child{margin-top:0}
+.post-body a{color:inherit;text-decoration:underline}
+.post-body .tbl{margin:8px auto 26px}
+.post-body .tbl td{white-space:normal}
+.post-cta{max-width:520px;margin:56px auto 0;padding-top:40px;border-top:1px solid rgba(25,23,21,.12)}
+.post-cta p{font-size:16px;line-height:1.7;margin-bottom:22px}
+.b-cat{font-size:10px !important;letter-spacing:.2em;text-transform:uppercase;color:#6f675f;margin-bottom:8px !important}
+.blog-list .cards3 .scard h3,.post-more .cards3 .scard h3{font-family:var(--display);font-weight:400;font-size:24px;line-height:1.25;letter-spacing:0;text-transform:none}
+.post-more{padding-top:72px}
+@media (min-width:760px){.post-body h2{font-size:32px}.post-body p{font-size:17px}}
+@media (max-width:359px){.post-body h2{font-size:25px}}
