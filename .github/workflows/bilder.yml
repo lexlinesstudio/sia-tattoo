@@ -1,0 +1,36 @@
+name: Framer-Bilder lokal speichern
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/bilder.yml']
+permissions:
+  contents: write
+jobs:
+  bilder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Herunterladen und verkleinern
+        run: |
+          set -e
+          mkdir -p media/f
+          while read n; do
+            [ -z "$n" ] && continue
+            curl -sSfL -o "/tmp/$n" "https://framerusercontent.com/images/$n?scale-down-to=1600" || { echo "FEHLT $n"; continue; }
+            base="${n%.*}"
+            a=$(identify -format '%[opaque]' "/tmp/$n[0]" 2>/dev/null || echo True)
+            if [ "$a" = "True" ] || [ "$a" = "true" ]; then
+              convert "/tmp/$n[0]" -resize '1400x1400>' -strip -interlace Plane -quality 78 "media/f/$base.jpg"
+              echo "$n -> $base.jpg $(stat -c%s /tmp/$n) -> $(stat -c%s media/f/$base.jpg)"
+            else
+              convert "/tmp/$n[0]" -resize '1400x1400>' -strip "media/f/$base.png"
+              echo "$n -> $base.png (Transparenz) $(stat -c%s /tmp/$n) -> $(stat -c%s media/f/$base.png)"
+            fi
+          done < media/framer-list.txt
+      - name: Speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add media/f
+          git commit -m "Framer-Bilder lokal gespeichert und komprimiert" || exit 0
+          git push
