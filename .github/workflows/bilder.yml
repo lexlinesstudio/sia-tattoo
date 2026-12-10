@@ -12,21 +12,26 @@ jobs:
       - uses: actions/checkout@v4
       - name: Herunterladen und verkleinern
         run: |
-          set -e
-          mkdir -p media/f
-          while read n; do
-            [ -z "$n" ] && continue
-            curl -sSfL -o "/tmp/$n" "https://framerusercontent.com/images/$n?scale-down-to=1600" || { echo "FEHLT $n"; continue; }
-            base="${n%.*}"
-            a=$(identify -format '%[opaque]' "/tmp/$n[0]" 2>/dev/null || echo True)
-            if [ "$a" = "True" ] || [ "$a" = "true" ]; then
-              convert "/tmp/$n[0]" -resize '1400x1400>' -strip -interlace Plane -quality 78 "media/f/$base.jpg"
-              echo "$n -> $base.jpg $(stat -c%s /tmp/$n) -> $(stat -c%s media/f/$base.jpg)"
-            else
-              convert "/tmp/$n[0]" -resize '1400x1400>' -strip "media/f/$base.png"
-              echo "$n -> $base.png (Transparenz) $(stat -c%s /tmp/$n) -> $(stat -c%s media/f/$base.png)"
-            fi
-          done < media/framer-list.txt
+          pip install -q pillow
+          python3 - <<'PY'
+          import urllib.request, os, io
+          from PIL import Image
+          os.makedirs('media/f', exist_ok=True)
+          for n in open('media/framer-list.txt').read().split():
+              try:
+                  req = urllib.request.Request('https://framerusercontent.com/images/'+n+'?scale-down-to=1600', headers={'User-Agent':'Mozilla/5.0'})
+                  data = urllib.request.urlopen(req, timeout=60).read()
+              except Exception as e:
+                  print('FEHLT', n, e); continue
+              im = Image.open(io.BytesIO(data)); base = n.rsplit('.',1)[0]
+              im.thumbnail((1400,1400))
+              alpha = im.mode in ('RGBA','LA','P') and im.convert('RGBA').getextrema()[3][0] < 255
+              if alpha:
+                  out='media/f/'+base+'.png'; im.save(out, optimize=True)
+              else:
+                  out='media/f/'+base+'.jpg'; im.convert('RGB').save(out, quality=78, optimize=True, progressive=True)
+              print(n, '->', out, len(data), '->', os.path.getsize(out))
+          PY
       - name: Speichern
         run: |
           git config user.name "github-actions[bot]"
