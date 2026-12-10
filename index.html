@@ -119,7 +119,6 @@
   <div class="wrap">
     <p class="eyebrow rv">Google-Bewertungen</p>
     <h2 class="rv">Bewertungen unserer Kundinnen</h2>
-    <div class="rating-box rv"><div class="num" id="ratingNum" data-to="5.0">0,0</div><div><div class="st">★★★★★</div><small>Google-Bewertungen (Beispielwert)</small></div></div>
     <div class="reviews rev-slider" id="reviews"></div>
     <div class="cta-row rv"><button class="btn btn-primary btn-block shimmer-io" data-funnel>Termin vereinbaren</button></div>
   </div>
@@ -320,7 +319,7 @@
 <section class="light info-sec" id="info">
   <div class="wrap">
     <div class="info3">
-      <div class="rv"><h3>Termine</h3><p>Nur nach Vereinbarung, in Ruhe und ohne Wartezeit.</p><p><span class="fill">Öffnungszeiten bitte ergänzen</span></p></div>
+      <div class="rv"><h3>Termine</h3><p>Nur nach Vereinbarung, in Ruhe und ohne Wartezeit.</p></div>
       <div class="rv"><h3>Preise</h3><p>120–140 € pro Stunde. Du bekommst vor dem Termin einen Preisrahmen.</p><p><a href="preise/">Alle Preise</a></p></div>
       <div class="rv"><h3>Studio</h3><p>Christofstraße 1<br>70806 Kornwestheim</p><p><a href="tel:+491626328342">0162 6328342</a> · <a href="https://wa.me/message/6F2GOUCYEJ7YE1">WhatsApp</a></p></div>
     </div>
@@ -332,7 +331,6 @@
 <footer>
   <div class="wrap">
     <p class="foot-nap"><strong>SIA Tattoo</strong> · Fineline &amp; Microrealism Tattoo Studio für Stuttgart &amp; Ludwigsburg · Christofstraße 1, 70806 Kornwestheim</p>
-    <p class="preview-note" style="background:none;margin-bottom:14px">Vorschau · Preise, Termine &amp; Sterne sind Beispielwerte</p>
     <div class="foot-cols"><div><p class="fc-t">Studio</p><a href="portfolio/">Portfolio</a><a href="wannados/">Wannados</a><a href="preise/">Preise</a><a href="gutschein/">Gutschein</a><a href="ueber-mich/">Über mich</a><a href="sia-art/">SIA Art</a></div><div><p class="fc-t">Stile</p><a href="stile/fineline/">Fineline</a><a href="stile/microrealism/">Microrealism</a><a href="stile/realistik/">Realistik</a><a href="stile/schriftzug/">Schriftzug</a><a href="stile/floral/">Floral</a><a href="stile/ornamental/">Ornamental</a></div><div><p class="fc-t">Service</p><a href="vor-dem-termin/">Vor deinem Termin</a><a href="blog/">Ratgeber</a><a href="#faq">Häufige Fragen</a><a href="#anfahrt">Kontakt &amp; Anfahrt</a><a href="impressum/">Impressum</a><a href="datenschutz/">Datenschutz</a></div></div>
     <a href="#" id="cookieOpen">Cookie-Einstellungen</a>
   </div>
@@ -433,10 +431,9 @@
       <div class="thanks">
         <div class="ok">✓</div>
         <p class="fh" id="thxTitle">Danke!</p>
-        <p class="hint">Sia meldet sich innerhalb von 24 Stunden bei dir. Wenn es schneller gehen soll, schreib direkt per WhatsApp.</p>
-        <a class="btn btn-primary btn-block" id="thxWa" href="https://wa.me/message/6F2GOUCYEJ7YE1">Jetzt per WhatsApp schreiben</a>
+        <p class="hint">Fast geschafft: Tippe auf den Button, dann geht deine Anfrage per WhatsApp an Sia. Sie meldet sich innerhalb von 24 Stunden.</p>
+        <a class="btn btn-primary btn-block" id="thxWa" href="https://wa.me/message/6F2GOUCYEJ7YE1">Anfrage per WhatsApp senden</a>
         <button class="btn btn-ghost btn-block" style="margin-top:10px" id="thxBack">Zurück zur Seite</button>
-        <p class="demo-note">Vorschau: Es wurde nichts gesendet.</p>
       </div>
     </div>
   </div>
@@ -510,7 +507,10 @@
     var out = document.getElementById("cMsgOut"), n = document.getElementById("cName").value.trim();
     var ok = n && (document.getElementById("cPhone").value.trim() || document.getElementById("cMail").value.trim()) && document.getElementById("cPrivacy").checked;
     out.className = "form-msg " + (ok ? "ok" : "err");
-    out.textContent = ok ? "Danke, " + n + "! Ich melde mich innerhalb von 24 Stunden. (Vorschau: Es wurde nichts gesendet.)" : "Bitte Name, Telefon oder E-Mail und das Häkchen zum Datenschutz ausfüllen.";
+    out.textContent = ok ? "Danke, " + n + "! WhatsApp öffnet sich, bitte dort nur noch auf Senden tippen." : "Bitte Name, Telefon oder E-Mail und das Häkchen zum Datenschutz ausfüllen.";
+    if(ok){ var g=function(i){var x=document.getElementById(i);return x?x.value.trim():"";};
+      var t="Hallo Sia, ich bin "+n+"."+(g("cTopic")?"\nThema: "+g("cTopic"):"")+(g("cMsg")?"\n"+g("cMsg"):"")+(g("cPhone")?"\nTelefon: "+g("cPhone"):"")+(g("cMail")?"\nE-Mail: "+g("cMail"):"");
+      window.location.href="https://api.whatsapp.com/send?phone=491626328342&text="+encodeURIComponent(t); }
   };
 
   /* Lightbox */
@@ -553,12 +553,10 @@
 
   /* ---------- Bewertungen ---------- */
   var REV = [
-    ["urx58iWkvoOCVFMQiV0as6HyUA.webp","Das Design ist jetzt ein Teil von mir. Ich liebe es!"],
-    ["fn3gl8OYpqBbyU3VM40ce0uhbI.png","Schon mehrmals hier gewesen: herzlicher Empfang, ehrliche Beratung und wunderschöne Tattoos."],
-    ["UXAWmJaQ9XvZa8fKQupadnA4vPQ.webp","Danke Sia! Ich habe mich die ganze Zeit wohlgefühlt und komme wieder."],
-    ["knA5CMI1BPkIu3dq1Cd0FhCHteQ.png","In der Vorbesprechung wurden Entwürfe angepasst, bis alles gepasst hat. 11 von 10 möglichen Punkten."],
-    ["img/t26.jpg","Sia ist eine Meisterin ihres Fachs."],
-    ["img/t29.jpg","Tolle Arbeit, sehr zufrieden."]
+    ["urx58iWkvoOCVFMQiV0as6HyUA.webp","Ich bin glücklich darüber, dass dieses tolle Design ein Teil von mir ist! Vielen Dank, ich liebe es ❤️"],
+    ["fn3gl8OYpqBbyU3VM40ce0uhbI.png","War jetzt mehrmals dort, wurde super freundlich empfangen und beraten. Ich liebe die Tattoos auf meiner Haut."],
+    ["UXAWmJaQ9XvZa8fKQupadnA4vPQ.webp","Dankeschön! Bin echt sehr zufrieden, tolle Arbeit 🥰"],
+    ["knA5CMI1BPkIu3dq1Cd0FhCHteQ.png","Mir wurden im Vorgespräch verschiedene Möglichkeiten vorgestellt, bis ich MEIN Tattoo so bekommen hab, wie ich es wollte."]
   ];
   var rv = document.getElementById("reviews");
   var rvt = el("div", "rev-track", "");
@@ -570,7 +568,7 @@
   rv.appendChild(rvt);
   /* Laufband */
   var mq = document.getElementById("marquee"), mqh = ""; if(mq)
-  REV.concat([["","Sia ist eine Meisterin ihres Fachs."],["","Tolle Arbeit, sehr zufrieden."]]).forEach(function(r){ mqh += "<span><b>★★★★★</b>„" + r[1] + "“</span>"; });
+  REV.forEach(function(r){ mqh += "<span><b>★★★★★</b>„" + r[1] + "“</span>"; });
   if(mq) mq.innerHTML = mqh + mqh;
 
   /* Eisblau-Punkt vor Haupt-Buttons und in dunklen Kickern */
@@ -598,8 +596,8 @@
   /* Gutschein-Dropdown */
   var ddT = document.getElementById("ddToggle"), dd = document.getElementById("dd"), ddA = document.getElementById("ddAmount"), ddB = document.getElementById("ddBuy");
   ddT.onclick = function(){ var o = dd.className.indexOf("open") < 0; dd.className = "dd" + (o ? " open" : ""); ddT.className = "btn btn-primary btn-block dd-toggle" + (o ? " open" : ""); ddT.setAttribute("aria-expanded", o); };
-  ddA.onchange = function(){ ddB.disabled = !ddA.value; ddB.textContent = ddA.value ? "Weiter mit " + ddA.value : "Weiter zur Zahlung"; };
-  ddB.onclick = function(){ document.getElementById("ddNote").textContent = "Vorschau: Hier geht es später zur Zahlung (PayPal, Klarna, Karte)."; };
+  ddA.onchange = function(){ ddB.disabled = !ddA.value; ddB.textContent = ddA.value ? "Gutschein " + ddA.value + " per WhatsApp bestellen" : "Per WhatsApp bestellen"; };
+  ddB.onclick = function(){ window.location.href = "https://api.whatsapp.com/send?phone=491626328342&text=" + encodeURIComponent("Hallo Sia, ich möchte einen Gutschein über " + ddA.value + " kaufen."); };
 
   /* ================= FUNNEL ================= */
   var funnel = document.getElementById("funnel"), funnelOpen = false;
@@ -753,6 +751,7 @@
     document.getElementById("thxTitle").textContent = "Danke, " + name + "!";
     var txt = "Hallo Sia, ich habe gerade eine Tattoo-Anfrage geschickt: " + state.styles.join(", ") + (state.motif ? " (Motiv " + state.motif + ")" : "") + ", " + state.zones.join(", ") + ", " + stripTags(state.size) + ", " + state.time + ".";
     document.getElementById("thxWa").setAttribute("data-text", txt);
+    document.getElementById("thxWa").href = "https://api.whatsapp.com/send?phone=491626328342&text=" + encodeURIComponent(txt + " Ich heiße " + name + ".");
   }
   document.getElementById("fNext").onclick = function(){ go(1); };
   document.getElementById("fBack").onclick = function(){ go(-1); };
