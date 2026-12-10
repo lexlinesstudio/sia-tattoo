@@ -40,8 +40,8 @@
     if(hd){ var hs = function(){ var y = window.pageYOffset || html.scrollTop; hd.className = "top" + (y > 60 ? " solid" : ""); }; window.addEventListener("scroll", hs, {passive:true}); hs(); }
     var lv = d.querySelector("video.lazy-vid");
     var slow = navigator.connection && navigator.connection.saveData;
-    if(lv && !slow && lv.canPlayType && lv.canPlayType("video/webm")){
-      var go = function(){ setTimeout(function(){ lv.src = lv.getAttribute("data-src"); lv.load(); var p = lv.play(); if(p && p.catch) p.catch(function(){}); lv.className += " on"; }, 400); };
+    if(lv && !slow && lv.canPlayType && lv.canPlayType("video/mp4")){
+      var go = function(){ setTimeout(function(){ lv.src = lv.getAttribute("data-src"); lv.load(); var p = lv.play(); if(p && p.catch) p.catch(function(){}); lv.className += " on"; }, 50); };
       if(d.readyState === "complete") go(); else window.addEventListener("load", go);
     }
   }

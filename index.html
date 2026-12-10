@@ -17,11 +17,11 @@
 <meta name="geo.region" content="DE-BW">
 <meta name="geo.placename" content="Stuttgart, Ludwigsburg">
 <link rel="preconnect" href="https://framerusercontent.com" crossorigin>
-<link rel="preload" as="image" href="https://framerusercontent.com/images/6SO9Q33lBrvSbuw9V82ipxbsM.png?scale-down-to=1024">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TattooParlor", "@id": "https://sia-tattoo.de/#studio", "name": "SIA Tattoo", "alternateName": "Artistik Ink", "description": "Fineline- und Microrealism-Tattoo-Studio für Stuttgart und Ludwigsburg. Individuelle Designs von Sia, kostenlose Beratung.", "url": "https://sia-tattoo.de/", "telephone": "+49 162 6328342", "image": "https://framerusercontent.com/images/0biayC7CBb7rQD5Yti6BtD4Fr3c.png", "priceRange": "Stundensatz 120–140 €", "address": {"@type": "PostalAddress", "streetAddress": "Christofstraße 1", "postalCode": "70806", "addressLocality": "Kornwestheim", "addressRegion": "Baden-Württemberg", "addressCountry": "DE"}, "areaServed": [{"@type": "City", "name": "Stuttgart"}, {"@type": "City", "name": "Ludwigsburg"}, {"@type": "City", "name": "Remseck am Neckar"}, {"@type": "City", "name": "Fellbach"}], "founder": {"@type": "Person", "name": "Sia", "jobTitle": "Tattoo Artist"}, "sameAs": ["https://instagram.com/sia.tattooart"], "paymentAccepted": "Bar, PayPal, Klarna, Kreditkarte", "hasMap": "https://www.google.com/maps/search/?api=1&query=Christofstra%C3%9Fe+1%2C+70806+Kornwestheim", "knowsAbout": ["Fineline Tattoo", "Microrealism Tattoo", "Schriftzug Tattoo", "Floral Tattoo", "Minimalistische Tattoos"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Muss ich mit einem fertigen Design kommen?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Erzähl mir deine Idee, ich entwerfe ein individuelles Motiv für dich."}}, {"@type": "Question", "name": "Kann ich mein eigenes Design mitbringen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Ich prüfe es und passe es bei Bedarf an Körperstelle und Größe an."}}, {"@type": "Question", "name": "Was kostet ein Tattoo in Stuttgart und Ludwigsburg?", "acceptedAnswer": {"@type": "Answer", "text": "Tattoos starten je nach Aufwand bei einem Stundensatz von 120 bis 140 €. Einen genauen Preis besprechen wir in einem unverbindlichen, kostenlosen Beratungsgespräch. Ratenzahlung ist ab 50 € über Klarna möglich."}}, {"@type": "Question", "name": "Wie lange hält ein Fineline-Tattoo?", "acceptedAnswer": {"@type": "Answer", "text": "Bei sauberer Technik und guter Pflege bleibt ein Fineline-Tattoo lange klar. Sonnenschutz und die richtige Körperstelle machen den größten Unterschied – dazu berate ich dich vorher."}}, {"@type": "Question", "name": "Wie lange dauert eine Sitzung?", "acceptedAnswer": {"@type": "Answer", "text": "Je nach Größe und Detail zwischen 1 und 5 Stunden."}}, {"@type": "Question", "name": "Was ist, wenn ich meinen Termin verschieben muss?", "acceptedAnswer": {"@type": "Answer", "text": "Bis 48 Stunden vorher kostenlos. Danach verfällt die Anzahlung."}}, {"@type": "Question", "name": "Wie bereite ich mich auf den Tattoo-Termin vor?", "acceptedAnswer": {"@type": "Answer", "text": "Ausgeschlafen, gegessen, kein Alkohol am Vortag, Haut nicht eincremen."}}, {"@type": "Question", "name": "Tut ein Fineline-Tattoo weh?", "acceptedAnswer": {"@type": "Answer", "text": "Es ist gut aushaltbar und je nach Körperstelle unterschiedlich. Ich mache Pausen, wann immer du sie brauchst."}}, {"@type": "Question", "name": "Wie pflege ich mein Tattoo danach?", "acceptedAnswer": {"@type": "Answer", "text": "Du bekommst eine schriftliche Pflegeanleitung und kannst mir jederzeit schreiben."}}, {"@type": "Question", "name": "Kommen auch Kundinnen aus Stuttgart und Ludwigsburg?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Das Studio liegt direkt zwischen Stuttgart und Ludwigsburg und ist mit S-Bahn und Auto schnell erreichbar."}}, {"@type": "Question", "name": "Kann ich eine Begleitperson mitbringen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, eine Begleitperson ist willkommen."}}]}]}</script>
 <meta name="theme-color" content="#110f0e">
 <link rel="preload" href="fonts/italiana-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="media/hero-poster.jpg" fetchpriority="high">
 <link rel="stylesheet" href="site.css?v=32">
 </head>
 <body>
@@ -46,10 +46,11 @@
 <main>
 <!-- 1 HERO: Was, wo, für wen + ein klarer nächster Schritt -->
 <section class="hero" id="top">
-  <div class="hero-media">
-    <img class="hero-bg" src="https://framerusercontent.com/images/6SO9Q33lBrvSbuw9V82ipxbsM.png?scale-down-to=1024" alt="" aria-hidden="true">
-    <video id="heroVid" autoplay muted loop playsinline preload="metadata" poster="https://framerusercontent.com/images/6SO9Q33lBrvSbuw9V82ipxbsM.png?scale-down-to=1024" aria-hidden="true">
-      <source src="https://framerusercontent.com/assets/XmqYgGk65QqGpLte9oOtS27Jk9M.webm" type="video/webm">
+  <div class="hero-media" style="background:#040509 url(media/hero-poster-sm.jpg) center/cover no-repeat">
+    <img class="hero-bg" src="media/hero-poster.jpg" alt="" aria-hidden="true" fetchpriority="high">
+    <video id="heroVid" autoplay muted loop playsinline preload="auto" poster="media/hero-poster.jpg" aria-hidden="true">
+      <source src="media/hero.mp4" type="video/mp4">
+      <source src="media/hero.webm" type="video/webm">
     </video>
   </div>
   <div class="hero-inner">
@@ -482,7 +483,7 @@
   slideRow(document.getElementById("slidesB"), order.slice(2*q, 3*q), "to-right", 50);
   slideRow(document.getElementById("slidesB"), order.slice(3*q), "to-left", 44);
   var hv = document.getElementById("heroVid");
-  if(hv && !(hv.canPlayType && hv.canPlayType("video/webm"))){ hv.parentNode.removeChild(hv); }
+  if(hv && !(hv.canPlayType && (hv.canPlayType("video/mp4") || hv.canPlayType("video/webm")))){ hv.parentNode.removeChild(hv); }
 
   /* ---------- Cookie-Einwilligung (vor GTM und Maps) ---------- */
   var CK = "sia_consent_v1", cc = document.getElementById("cc");
