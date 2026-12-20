@@ -21,7 +21,7 @@
 <link rel="preload" href="fonts/italiana-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="media/hero-poster.jpg" fetchpriority="high">
-<link rel="stylesheet" href="site.css?v=34">
+<link rel="stylesheet" href="site.css?v=35">
 </head>
 <body>
 
@@ -496,7 +496,7 @@
   var c0 = readC(); if(c0){ applyC(c0); } else { setTimeout(showC, 600); }
 
   /* Beratung-Buttons + Kontaktformular */
-  [].forEach.call(document.querySelectorAll("[data-beratung]"), function(b){ b.addEventListener("click", function(){ document.getElementById("cTopic").value = "Kostenlose Beratung"; setTimeout(function(){ document.getElementById("cName").focus({preventScroll:true}); }, 700); }); });
+  [].forEach.call(document.querySelectorAll("[data-beratung]"), function(b){ b.addEventListener("click", function(e){ e.preventDefault(); openFunnel(); }); });
   document.getElementById("cform").onsubmit = function(e){
     e.preventDefault();
     var out = document.getElementById("cMsgOut"), n = document.getElementById("cName").value.trim();
@@ -622,7 +622,7 @@
   var oS2 = document.getElementById("optStyle2"); optCard(oS2, "Weiß ich noch nicht", "Sia berät dich gern", null, true, "styles");
 
   var oSize = document.getElementById("optSize");
-  [["Mini","bis ca. 5 cm · Münzgröße","img/t27.jpg"],["Klein","5–10 cm · Kreditkarte","img/t08.jpg"],["Mittel","10–20 cm · Handfläche","img/t11.jpg"],["Groß","über 20 cm · Unterarm, Rücken","img/t09.jpg"],["Berate mich","Ich bin unsicher","img/t37.jpg"]].forEach(function(s){
+  [["Mini","bis ca. 5 cm · Münzgröße","img/t27.jpg"],["Klein","5–10 cm · Kreditkarte","img/t68.jpg"],["Mittel","10–20 cm · Handfläche","img/t44.jpg"],["Groß","über 20 cm · Unterarm, Rücken","img/t46.jpg"],["Berate mich","Ich bin unsicher","img/t52.jpg"]].forEach(function(s){
     optCard(oSize, s[0], s[1], s[2], false, "size");
   });
 

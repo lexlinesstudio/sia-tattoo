@@ -1230,3 +1230,4 @@ h2.rv.in:after,.fh.rv.in:after{width:80px}
 .art-card .btn{white-space:normal;letter-spacing:.12em;padding-left:12px;padding-right:12px}
 .hero .btn.btn-wa-big{min-height:0 !important;display:-webkit-inline-flex !important;display:inline-flex !important;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;line-height:1.2}
 @media (max-width:759px){.hero .btn.btn-wa-big{display:-webkit-flex !important;display:flex !important;width:-webkit-max-content;width:max-content;margin-left:auto !important;margin-right:auto !important}}
+.sticky-bar .btn{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
