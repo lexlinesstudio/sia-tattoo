@@ -378,7 +378,7 @@
     <div class="f-step" data-step="1">
       <p class="fh">Welcher Stil passt zu dir?</p>
       <p class="hint">Tippe auf deinen Stil.</p>
-      <div class="opt-grid" id="optStyle"></div>
+      <div class="opt-list" id="optStyle"></div>
       <div class="opt-list" id="optStyle2"></div>
     </div>
 
@@ -397,7 +397,7 @@
     <div class="f-step" data-step="3">
       <p class="fh">Wie groß ungefähr?</p>
       <p class="hint">Eine grobe Schätzung reicht.</p>
-      <div class="opt-grid" id="optSize"></div>
+      <div class="opt-list" id="optSize"></div>
     </div>
 
     <div class="f-step" data-step="4">
@@ -617,13 +617,12 @@
   }
 
   var oS = document.getElementById("optStyle");
-  STYLES.slice(0,6).forEach(function(s){ optCard(oS, s.k, s.d, s.img2, true, "styles"); });
-  [].forEach.call(oS.querySelectorAll("img"), function(i){ i.setAttribute("loading", "eager"); });
+  STYLES.slice(0,6).forEach(function(s){ optCard(oS, s.k, s.d, null, true, "styles"); });
   var oS2 = document.getElementById("optStyle2"); optCard(oS2, "Weiß ich noch nicht", "Sia berät dich gern", null, true, "styles");
 
   var oSize = document.getElementById("optSize");
   [["Mini","bis ca. 5 cm · Münzgröße","img/t72.jpg"],["Klein","5–10 cm · Kreditkarte","img/t68.jpg"],["Mittel","10–20 cm · Handfläche","img/t44.jpg"],["Groß","über 20 cm · Unterarm, Rücken","img/t46.jpg"],["Berate mich","Ich bin unsicher","img/t52.jpg"]].forEach(function(s){
-    optCard(oSize, s[0], s[1], s[2], false, "size");
+    optCard(oSize, s[0], s[1], null, false, "size");
   });
 
   var oT = document.getElementById("optTime");
