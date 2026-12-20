@@ -57,3 +57,46 @@
     if(k > 0 && v.length - k < 14) last.nodeValue = v.slice(0, k) + " " + v.slice(k + 1) + last.nodeValue.slice(v.length);
   }
 })();
+/* Slideshows: laufen automatisch weiter, lassen sich aber mit dem Finger (oder Trackpad) schneller wischen */
+(function(){
+  var rows = document.querySelectorAll(".slide-row, .rev-slider");
+  if(!rows.length || !window.requestAnimationFrame) return;
+  [].forEach.call(rows, function(row){
+    var track = row.querySelector(".slide-track, .rev-track");
+    if(!track) return;
+    var cs = window.getComputedStyle(track);
+    var dur = parseFloat(cs.animationDuration || cs.webkitAnimationDuration) || 48;
+    var dir = (cs.animationName || cs.webkitAnimationName || "").indexOf("slR") > -1 ? -1 : 1;
+    row.className += " js-swipe";
+    var half = 0, pos = 0, last = 0, hold = false, hover = false, resumeAt = 0, setting = false;
+    function measure(){ half = track.scrollWidth / 2; }
+    function wrap(v){ if(half <= 0) return v; while(v >= half) v -= half; while(v < 0) v += half; return v; }
+    function setPos(v){ pos = wrap(v); setting = true; row.scrollLeft = pos; }
+    measure(); setPos(dir < 0 ? half - 1 : 0);
+    function stopAuto(){ hold = true; }
+    function startAuto(){ hold = false; resumeAt = Date.now() + 1800; pos = row.scrollLeft; }
+    row.addEventListener("touchstart", stopAuto, {passive:true});
+    row.addEventListener("touchend", startAuto, {passive:true});
+    row.addEventListener("touchcancel", startAuto, {passive:true});
+    row.addEventListener("pointerdown", function(e){ if(e.pointerType !== "touch") stopAuto(); });
+    row.addEventListener("pointerup", function(e){ if(e.pointerType !== "touch") startAuto(); });
+    row.addEventListener("mouseenter", function(){ hover = true; });
+    row.addEventListener("mouseleave", function(){ hover = false; pos = row.scrollLeft; });
+    row.addEventListener("wheel", function(e){ if(Math.abs(e.deltaX) > Math.abs(e.deltaY)) resumeAt = Date.now() + 1800; }, {passive:true});
+    row.addEventListener("scroll", function(){
+      if(setting){ setting = false; return; }
+      var x = row.scrollLeft;
+      if(half > 0 && (x < 4 || x > half * 1.5)){ setPos(x < 4 ? x + half : x - half); }
+      else pos = x;
+      resumeAt = Math.max(resumeAt, Date.now() + 1200);
+    }, {passive:true});
+    window.addEventListener("resize", function(){ measure(); setPos(pos); });
+    if(window.addEventListener) window.addEventListener("load", function(){ measure(); setPos(pos); });
+    function tick(t){
+      var dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
+      if(!hold && !hover && Date.now() > resumeAt && half > 0){ setPos(pos + dir * (half / dur) * dt); }
+      window.requestAnimationFrame(tick);
+    }
+    window.requestAnimationFrame(tick);
+  });
+})();

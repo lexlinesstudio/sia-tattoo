@@ -1192,3 +1192,41 @@ h2.rv.in:after,.fh.rv.in:after{width:80px}
 .art-tog button.on{background:#fff;color:#040509;border-color:#fff}
 .art-meta .nw{white-space:nowrap}
 @media (min-width:1100px){#galerie .art-card,#galerie .art-card:nth-child(2n),#galerie .art-card:nth-child(3n),#galerie .art-card:nth-child(4n){width:32%;margin:0 2% 24px 0;clear:none}#galerie .art-card:nth-child(3n){margin-right:0}#galerie .art-card:nth-child(4n+1){clear:none}#galerie .art-card:nth-child(3n+1){clear:left}#galerie .art-card .art-img{height:0}}
+
+/* Slideshows wischbar (Auto-Lauf per JS) */
+.js-swipe{overflow-x:auto !important;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.js-swipe::-webkit-scrollbar{display:none}
+.js-swipe > .slide-track,.js-swipe > .rev-track{-webkit-animation:none !important;animation:none !important;-webkit-transform:none !important;transform:none !important}
+
+/* Header-Banner: WhatsApp-Button kleiner und dezenter (grüner Rahmen + Icon statt grüner Fläche) */
+.hero .btn.btn-wa-big{background:rgba(0,0,0,.18) !important;border:1px solid rgba(37,211,102,.6) !important;color:#fff !important;padding:9px 16px !important;font-size:9.5px !important;letter-spacing:.16em;margin-top:12px !important;box-shadow:none}
+.hero .btn.btn-wa-big:hover{background:rgba(37,211,102,.12) !important;border-color:#25D366 !important}
+.hero .btn.btn-wa-big .wa-ic{fill:#25D366 !important;width:13px;height:13px;margin-right:7px}
+
+/* Header-Banner: Anfrage-Button größer und auffälliger */
+.hero .btn.btn-primary.sub{font-size:14px !important;font-weight:600;letter-spacing:.2em;padding-top:17px;padding-bottom:15px}
+.hero .btn.btn-primary.sub small{font-size:11.5px;font-weight:400;letter-spacing:.05em;margin-top:6px}
+@media (min-width:760px){.hero .btn.btn-primary.sub{font-size:15px !important}}
+
+/* Stil-Kacheln: Titel nie mitten im Wort umbrechen, passt auf jede Handybreite */
+.style-card .sc-t{font-size:clamp(9.5px,2.6vw,13px) !important;letter-spacing:.12em !important;line-height:1.45;overflow-wrap:normal;word-wrap:normal;word-break:normal;-webkit-hyphens:manual;hyphens:manual}
+.style-card span{padding-left:6px;padding-right:6px}
+
+/* Buttons auf jeder Bildschirmbreite sauber: Text darf nie über den Button hinausragen */
+.btn{max-width:100%;box-sizing:border-box}
+@media (max-width:400px){
+  .btn{white-space:normal;letter-spacing:.14em;padding-left:16px;padding-right:16px}
+  .btn small{white-space:normal}
+  .sticky-bar .btn{letter-spacing:.1em;padding-left:8px;padding-right:8px;font-size:10px}
+  .sticky-bar .btn-wa{padding-left:12px;padding-right:12px}
+  .hero .btn.btn-primary.sub{font-size:13px !important;letter-spacing:.14em}
+  .pay-card h3{-webkit-hyphens:manual;hyphens:manual;overflow-wrap:normal;word-wrap:normal}
+}
+@media (max-width:340px){
+  .btn{letter-spacing:.08em;font-size:9.5px}
+  .sticky-bar .ice{margin-right:6px}
+  .pay-card h3{font-size:16px !important;letter-spacing:.04em}
+}
+.art-card .btn{white-space:normal;letter-spacing:.12em;padding-left:12px;padding-right:12px}
+.hero .btn.btn-wa-big{min-height:0 !important;display:-webkit-inline-flex !important;display:inline-flex !important;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;line-height:1.2}
+@media (max-width:759px){.hero .btn.btn-wa-big{display:-webkit-flex !important;display:flex !important;width:-webkit-max-content;width:max-content;margin-left:auto !important;margin-right:auto !important}}

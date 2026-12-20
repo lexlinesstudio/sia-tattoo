@@ -21,7 +21,7 @@
 <link rel="preload" href="fonts/italiana-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="media/hero-poster.jpg" fetchpriority="high">
-<link rel="stylesheet" href="site.css?v=32">
+<link rel="stylesheet" href="site.css?v=34">
 </head>
 <body>
 
@@ -38,7 +38,7 @@
 </header>
 <nav class="mnav" id="mnav" aria-label="Mobiles Menü">
   <a href="#arbeiten">Portfolio</a><a href="#about">Über mich</a><a href="#stile">Stile</a><a href="#ablauf">Ablauf</a><a href="#preise">Preise</a><a href="sia-art/">SIA Art</a><a href="#kontakt">Kontakt</a><a href="#faq">FAQ</a>
-  <a class="btn btn-primary" href="#anfrage"><i class="ice" aria-hidden="true"></i>Tattoo-Anfrage starten</a>
+  <a class="btn btn-primary" href="#anfrage"><i class="ice" aria-hidden="true"></i>Tattoo-Anfrage</a>
   <small>Christofstraße 1 · 70806 Kornwestheim</small>
 </nav>
 
@@ -57,7 +57,7 @@
     <h1 class="h-in" style="-webkit-animation-delay:.45s;animation-delay:.45s">Tattoo Studio<span class="h1-dot"> · </span><br class="h1-br">Region Stuttgart &amp; Ludwigsburg</h1>
     <p class="slogan h-in" style="-webkit-animation-delay:.7s;animation-delay:.7s">Individuelle Designs, passend zu dir.</p>
     <div class="cta-row h-in" style="-webkit-animation-delay:.95s;animation-delay:.95s">
-      <button class="btn btn-primary btn-block sub shimmer" data-funnel>Tattoo-Anfrage starten<small>Kostenlos · unverbindlich · 2 Minuten</small></button>
+      <button class="btn btn-primary btn-block sub shimmer" data-funnel>Tattoo-Anfrage<small>Kostenlos · unverbindlich · 2 Minuten</small></button>
       <a class="btn btn-wa-big" href="https://wa.me/message/6F2GOUCYEJ7YE1"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa" xlink:href="#wa"/></svg>Per WhatsApp schreiben</a>
       <a class="hero-more" href="#arbeiten">Arbeiten entdecken</a>
     </div>
@@ -259,7 +259,7 @@
     <p class="lead rv">Wähle deinen Stil und starte die Anfrage. Kostenlos und unverbindlich.</p>
     <div class="quick-styles rv" id="quickStyles"></div>
     <div class="cta-row rv">
-      <button class="btn btn-primary btn-block sub shimmer-io" data-funnel>Tattoo-Anfrage starten<small>Antwort innerhalb von 24 Stunden</small></button>
+      <button class="btn btn-primary btn-block sub shimmer-io" data-funnel>Tattoo-Anfrage<small>Antwort innerhalb von 24 Stunden</small></button>
       <a class="btn btn-wa-big" href="https://wa.me/message/6F2GOUCYEJ7YE1"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa" xlink:href="#wa"/></svg>Per WhatsApp schreiben</a>
     </div>
   </div>
@@ -618,6 +618,7 @@
 
   var oS = document.getElementById("optStyle");
   STYLES.slice(0,6).forEach(function(s){ optCard(oS, s.k, s.d, s.img2, true, "styles"); });
+  [].forEach.call(oS.querySelectorAll("img"), function(i){ i.setAttribute("loading", "eager"); });
   var oS2 = document.getElementById("optStyle2"); optCard(oS2, "Weiß ich noch nicht", "Sia berät dich gern", null, true, "styles");
 
   var oSize = document.getElementById("optSize");
@@ -727,7 +728,7 @@
     document.getElementById("fFoot").style.display = done ? "none" : "";
     document.getElementById("fBack").style.visibility = step === 1 ? "hidden" : "visible";
     document.getElementById("fNext").style.display = step === 5 ? "" : "none";
-    if(step === 1) document.getElementById("fFoot").style.display = "none";
+    if(step === 1){ document.getElementById("fFoot").style.display = state.styles.length ? "" : "none"; document.getElementById("fNext").style.display = state.styles.length ? "" : "none"; }
     if(step === 5){
       var rows = [["Stil", state.styles.join(", ") + (state.motif ? " (" + state.motif + ")" : "")], ["Stelle", state.zones.join(", ")], ["Größe", stripTags(state.size)], ["Wann", state.time]];
       document.getElementById("summary").innerHTML = rows.map(function(r){ return "<div><span>" + r[0] + "</span><b>" + r[1] + "</b></div>"; }).join("");
@@ -756,7 +757,7 @@
     if(pre.style) state.styles = [pre.style];
     if(pre.motif) state.motif = pre.motif;
     paint(oS, "styles", true); paint(oS2, "styles", true);
-    step = pre.style ? 2 : 1;
+    step = 1;
     if(step > 5) step = 1;
     funnelOpen = true; funnel.className = "funnel open"; document.body.style.overflow = "hidden"; onScroll(); render();
   }
@@ -772,6 +773,6 @@
   window.addEventListener("hashchange", hashOpen); hashOpen();
 })();
 </script>
-<script src="site.js?v=28" defer></script>
+<script src="site.js?v=29" defer></script>
 </body>
 </html>
