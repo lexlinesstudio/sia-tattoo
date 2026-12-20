@@ -10,7 +10,7 @@
     [].forEach.call(d.querySelectorAll(".rv"), function(n){ io.observe(n); });
   } else { html.className += " no-io"; }
   var bar = d.body.className.indexOf("sub") > -1 && d.getElementById("stickyBar");
-  if(bar){ var on = function(){ var y = window.pageYOffset || html.scrollTop; bar.className = "sticky-bar" + (y > 500 && window.innerWidth < 960 ? " show" : ""); }; window.addEventListener("scroll", on, {passive:true}); on(); }
+  if(bar){ var on = function(){ var y = window.pageYOffset || html.scrollTop; bar.className = "sticky-bar" + (y > 160 && window.innerWidth < 960 ? " show" : ""); }; window.addEventListener("scroll", on, {passive:true}); on(); }
   /* Die Kunst des Weglassens: Skizze zeichnet sich beim Scrollen, danach erscheint das echte Tattoo */
   var ka = d.getElementById("kunstArt"), kr = d.getElementById("kunstReveal"), ks = d.getElementById("weglassen");
   if(ka && kr && ks){
