@@ -418,6 +418,7 @@
         <div class="seg"><label><input type="radio" name="via" value="WhatsApp" checked><span>WhatsApp</span></label><label><input type="radio" name="via" value="E-Mail"><span>E-Mail</span></label><label><input type="radio" name="via" value="Anruf"><span>Anruf</span></label></div>
       </div>
       <div class="field"><label for="fContact" id="fContactLabel">Handynummer</label><input id="fContact" type="tel" autocomplete="tel" placeholder="0170 1234567"></div>
+      <input id="fHp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <label class="check"><input type="checkbox" id="fPrivacy"> <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden (<a href="datenschutz/" target="_blank">Datenschutzerklärung</a>).</span></label>
       <p class="trust-line">Kostenlos · unverbindlich · kein automatischer Termin</p>
     </div>
@@ -523,8 +524,8 @@
     {k:"Schriftzug", d:"Namen, Daten, Zitate", img:"img/t49.jpg", img2:"img/t48.jpg"},
     {k:"Floral", d:"Blumen und Ranken", img:"img/t51.jpg", img2:"img/t59.jpg"},
     {k:"Geometrie / Mandala", d:"Linien, Formen, Muster", img:"img/t71.jpg", img2:"img/t52.jpg"},
-    {k:"Freies Motiv", d:"Aus meinen Designs", img:"img/t34.jpg", img2:"img/t36.jpg"},
-    {k:"Weiß ich noch nicht", d:"Wir finden es gemeinsam", img:"img/t30.jpg", img2:"img/t39.jpg"}
+    {k:"Freies Motiv", d:"Aus meinen Designs", img:"img/t66.jpg", img2:"img/t70.jpg"},
+    {k:"Weiß ich noch nicht", d:"Wir finden es gemeinsam", img:"img/t98.jpg", img2:"img/t65.jpg"}
   ];
   var sc = document.getElementById("styleCards"), qs = document.getElementById("quickStyles");
   STYLES.slice(0,6).forEach(function(s){
@@ -621,15 +622,12 @@
   var oS2 = document.getElementById("optStyle2"); optCard(oS2, "Weiß ich noch nicht", "Sia berät dich gern", null, true, "styles");
 
   var oSize = document.getElementById("optSize");
-  [["Mini","bis ca. 5 cm · Münzgröße","img/t27.jpg"],["Klein","5–10 cm · Kreditkarte","img/t68.jpg"],["Mittel","10–20 cm · Handfläche","img/t44.jpg"],["Groß","über 20 cm · Unterarm, Rücken","img/t46.jpg"],["Berate mich","Ich bin unsicher","img/t52.jpg"]].forEach(function(s){
+  [["Mini","bis ca. 5 cm · Münzgröße","img/t72.jpg"],["Klein","5–10 cm · Kreditkarte","img/t68.jpg"],["Mittel","10–20 cm · Handfläche","img/t44.jpg"],["Groß","über 20 cm · Unterarm, Rücken","img/t46.jpg"],["Berate mich","Ich bin unsicher","img/t52.jpg"]].forEach(function(s){
     optCard(oSize, s[0], s[1], s[2], false, "size");
   });
 
   var oT = document.getElementById("optTime");
   [["So bald wie möglich","In den nächsten 2 Wochen",null],["In 2–4 Wochen","",null],["In 1–3 Monaten","",null],["Flexibel / als Geschenk","Kein fester Zeitpunkt",null]].forEach(function(s){ optCard(oT, s[0], s[1], s[2], false, "time"); });
-
-  var oW = null; if(false)
-  [["Feine, saubere Linien","","img/t21.jpg"],["Individuelles Design","","img/t31.jpg"],["Ein zeitnaher Termin","","img/t16.jpg"],["Wenig Schmerz & gute Pflege","","img/t35.jpg"],["Ein Geschenk für jemanden","Gutschein","img/t17.jpg"]].forEach(function(s){ optCard(oW, s[0], s[1], s[2], true, "why"); });
 
   /* ----- Körper-Silhouette ----- */
   var BASE = '<path class="base" d="M100 18c13 0 22 10 22 24s-9 26-22 26-22-12-22-26 9-24 22-24z"/>' +
@@ -746,6 +744,14 @@
     document.getElementById("thxTitle").textContent = "Danke, " + name + "!";
     var txt = "Hallo Sia, ich habe gerade eine Tattoo-Anfrage geschickt: " + state.styles.join(", ") + (state.motif ? " (Motiv " + state.motif + ")" : "") + ", " + state.zones.join(", ") + ", " + stripTags(state.size) + ", " + state.time + ".";
     document.getElementById("thxWa").setAttribute("data-text", txt);
+    // Anfrage zusätzlich in Lex Lines Enterprise speichern (geht nicht verloren, falls nicht per WhatsApp gesendet wird)
+    try {
+      var payload = JSON.stringify({ name: name, contact: document.getElementById("fContact").value.trim(),
+        style: state.styles.join(", ") + (state.motif ? " (Motiv " + state.motif + ")" : ""), zones: state.zones.join(", "),
+        size: stripTags(state.size), time: state.time, idea: document.getElementById("fIdea").value.trim(),
+        page: location.href.split("#")[0], hp: document.getElementById("fHp").value });
+      if (window.fetch) fetch("https://app.lexlines.de/api/tattoo_anfrage.php", { method: "POST", headers: { "Content-Type": "text/plain" }, body: payload, keepalive: true, mode: "cors" }).catch(function(){});
+    } catch(e) {}
     document.getElementById("thxWa").href = "https://api.whatsapp.com/send?phone=491626328342&text=" + encodeURIComponent(txt + " Ich heiße " + name + ".");
   }
   document.getElementById("fNext").onclick = function(){ go(1); };
