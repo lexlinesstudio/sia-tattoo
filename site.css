@@ -1231,3 +1231,12 @@ h2.rv.in:after,.fh.rv.in:after{width:80px}
 .hero .btn.btn-wa-big{min-height:0 !important;display:-webkit-inline-flex !important;display:inline-flex !important;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;line-height:1.2}
 @media (max-width:759px){.hero .btn.btn-wa-big{display:-webkit-flex !important;display:flex !important;width:-webkit-max-content;width:max-content;margin-left:auto !important;margin-right:auto !important}}
 .sticky-bar .btn{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
+
+/* Funnel: Überschriften deutlicher, Antwort-Buttons immer zu zweit nebeneinander */
+.f-step .fh{font-size:30px !important;font-weight:600 !important;color:#111 !important;letter-spacing:.005em;line-height:1.2}
+@media (max-width:380px){.f-step .fh{font-size:26px !important}}
+.opt-list{display:-ms-grid;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt-list .opt{margin:0 !important;padding:16px 10px !important;display:-webkit-flex !important;display:flex !important;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;min-height:76px;box-sizing:border-box}
+.opt-list .opt:last-child:nth-child(odd){grid-column:1 / -1}
+#optStyle2{margin-top:10px}
+.opt-list .opt .ot{line-height:1.35}
