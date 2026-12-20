@@ -450,32 +450,30 @@
   var strip = ["6SO9Q33lBrvSbuw9V82ipxbsM.png","WHrI6CqjLoqpSrp6Xf2FjxELnw0.png"];
   var ALTS = ["Fineline-Tattoo","Microrealism-Tattoo","Feines Tattoo mit Schattierung","Florales Fine-Line-Tattoo","Tattoo-Schriftzug","Filigranes Tattoo"];
   var all = [];
-  var LEXI = ["img/t02.jpg","img/t05.jpg","img/t14.jpg","img/t06.jpg","img/t13.jpg","img/t18.jpg","img/t28.jpg","img/t04.jpg","img/t25.jpg","img/t33.jpg","img/t19.jpg","img/t32.jpg","img/t40.jpg"];
-  var order = [];
-  for(var oi = 0; oi < Math.max(portfolio.length, LEXI.length); oi++){ if(portfolio[oi]) order.push(portfolio[oi]); if(LEXI[oi]) order.push(LEXI[oi]); }
-  function slideRow(target, ids, dir, secs){
+  /* Startseiten-Slider: 4 Laufbänder mit je 7 Bildern */
+  var ROWS = [[["img/t98.jpg", "Rücken-Tattoo Phönix"], ["img/t79.jpg", "Fineline-Tattoo Löwin mit Jungen"], ["img/t88.jpg", "Realistik-Tattoo Panther am Oberarm"], ["img/t81.jpg", "Fineline-Schriftzug freedom"], ["img/t84.jpg", "Microrealism-Tattoo Bonsai mit Waage"], ["img/t95.jpg", "Fineline-Tattoo Meerjungfrau am Arm"], ["img/t77.jpg", "Realistik-Tattoo Kriegerin mit Wolf am Oberarm"]], [["img/t97.jpg", "Realistik-Tattoo Wolf mit Wald"], ["img/t83.jpg", "Ornamental-Tattoo Lotus Mandala"], ["img/t100.jpg", "Realistik-Tattoo Ratte mit Mohnblumen"], ["img/t90.jpg", "Fineline-Tattoo Sonne und Mond"], ["img/t86.jpg", "Tattoo Schwalben mit Pfingstrose"], ["img/t87.jpg", "Ornamental-Tattoo Barock mit Kreuz und Schrift"], ["img/t102.jpg", "Fineline-Tattoo Rauchdrache an der Wade"]], [["img/t92.jpg", "Fineline-Tattoo Meerjungfrau am Oberschenkel"], ["img/t85.jpg", "Hundeportrait-Tattoo Realistik"], ["img/t75.jpg", "Florales Sleeve-Tattoo mit Pfingstrosen"], ["img/t78.jpg", "Schriftzug-Tattoo Experientia docet"], ["img/t82.jpg", "Realistik-Tattoo Hirsch mit Geweih"], ["img/t101.jpg", "Florales Tattoo Kolibri mit Blüten"], ["img/t96.jpg", "Realistik-Tattoo Pfote"]], [["img/t94.jpg", "Fineline-Tattoo Frau mit Tentakeln"], ["img/t80.jpg", "Microrealism-Tattoo Schwalben mit Rose"], ["img/t91.jpg", "Tattoo Kompass mit Anker am Rücken"], ["img/t99.jpg", "Tattoo Yin-Yang mit Schriftzug Balance"], ["img/t89.jpg", "Microrealism-Tattoo Fee mit Kokon"], ["img/t93.jpg", "Microrealism-Tattoo Schmetterling"], ["img/t76.jpg", "Realistik-Tattoo Kriegerin mit Wolf"]]];
+  function slideRow(target, items, dir, secs){
     var row = el("div", "slide-row " + dir), track = el("div", "slide-track");
     track.style.webkitAnimationDuration = track.style.animationDuration = secs + "s";
     for(var copy = 0; copy < 2; copy++){
-      ids.forEach(function(id, k){
+      items.forEach(function(it){
         var f = el("figure", "slide");
         if(copy){ f.setAttribute("aria-hidden", "true"); }
-        var im = el("img"); im.decoding = "async"; im.src = src(id, 700);
-        im.alt = copy ? "" : (ALTS[k % ALTS.length] + " – SIA Tattoo Stuttgart & Ludwigsburg");
-        if(id.indexOf("img/") === 0){ im.style.objectPosition = "50% 42%"; }
+        var im = el("img"); im.decoding = "async"; im.src = it[0];
+        im.alt = copy ? "" : (it[1] + " – SIA Tattoo Stuttgart & Ludwigsburg");
+        im.style.objectPosition = "50% 45%";
         f.appendChild(im); track.appendChild(f);
-        var idx = all.indexOf(src(id, 1600)); if(idx < 0){ idx = all.length; all.push(src(id, 1600)); }
+        var idx = all.indexOf(it[0]); if(idx < 0){ idx = all.length; all.push(it[0]); }
         f.onclick = function(){ openLb(idx); };
         im.onerror = function(){ f.style.display = "none"; };
       });
     }
     row.appendChild(track); target.appendChild(row);
   }
-  var q = Math.ceil(order.length / 4);
-  slideRow(document.getElementById("slidesA"), order.slice(0, q), "to-right", 46);
-  slideRow(document.getElementById("slidesA"), order.slice(q, 2*q), "to-left", 52);
-  slideRow(document.getElementById("slidesB"), order.slice(2*q, 3*q), "to-right", 50);
-  slideRow(document.getElementById("slidesB"), order.slice(3*q), "to-left", 44);
+  slideRow(document.getElementById("slidesA"), ROWS[0], "to-right", 46);
+  slideRow(document.getElementById("slidesA"), ROWS[1], "to-left", 52);
+  slideRow(document.getElementById("slidesB"), ROWS[2], "to-right", 50);
+  slideRow(document.getElementById("slidesB"), ROWS[3], "to-left", 44);
   var hv = document.getElementById("heroVid");
   if(hv && !(hv.canPlayType && (hv.canPlayType("video/mp4") || hv.canPlayType("video/webm")))){ hv.parentNode.removeChild(hv); }
 
