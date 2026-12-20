@@ -73,6 +73,9 @@
     function wrap(v){ if(half <= 0) return v; while(v >= half) v -= half; while(v < 0) v += half; return v; }
     function setPos(v){ pos = wrap(v); setting = true; row.scrollLeft = pos; }
     measure(); setPos(dir < 0 ? half - 1 : 0);
+    /* erst losfahren, wenn das Laufband ins Bild kommt – so sieht man die ersten Bilder (Favoriten) zuerst */
+    var seen = !("IntersectionObserver" in window);
+    if(!seen){ var sio = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ seen = true; resumeAt = Math.max(resumeAt, Date.now() + 1500); sio.disconnect(); } }, {threshold:0.4}); sio.observe(row); }
     function stopAuto(){ hold = true; }
     function startAuto(){ hold = false; resumeAt = Date.now() + 1800; pos = row.scrollLeft; }
     row.addEventListener("touchstart", stopAuto, {passive:true});
@@ -94,7 +97,7 @@
     if(window.addEventListener) window.addEventListener("load", function(){ measure(); setPos(pos); });
     function tick(t){
       var dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
-      if(!hold && !hover && Date.now() > resumeAt && half > 0){ setPos(pos + dir * (half / dur) * dt); }
+      if(seen && !hold && !hover && Date.now() > resumeAt && half > 0){ setPos(pos + dir * (half / dur) * dt); }
       window.requestAnimationFrame(tick);
     }
     window.requestAnimationFrame(tick);
