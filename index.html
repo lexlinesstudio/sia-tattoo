@@ -412,7 +412,7 @@
       <div class="urgent" id="urgent"><b>Gute Wahl:</b> Schick die Anfrage heute ab, dann melde ich mich mit den nächsten freien Terminen bei dir.</div>
       <div class="summary" id="summary" style="margin-top:12px"></div>
       <div class="field"><label for="fIdea">Deine Idee in 1–2 Sätzen</label><textarea id="fIdea" placeholder="z. B. feiner Blumenzweig mit dem Geburtsdatum meiner Tochter"></textarea></div>
-      <div class="field"><label for="fFile">Referenzbild (optional)</label><input type="file" id="fFile" accept="image/*"></div>
+      <div class="field"><label for="fFile">Referenzbild (optional)</label><input type="file" id="fFile" accept="image/*"><p class="file-hint" id="fileHint" style="display:none">Schick das Bild bitte gleich im WhatsApp-Chat mit, es wird nicht automatisch übertragen.</p></div>
       <div class="field"><label for="fName">Vorname</label><input id="fName" autocomplete="given-name" placeholder="Dein Vorname"></div>
       <div class="field"><label>Wie soll ich dich kontaktieren?</label>
         <div class="seg"><label><input type="radio" name="via" value="WhatsApp" checked><span>WhatsApp</span></label><label><input type="radio" name="via" value="E-Mail"><span>E-Mail</span></label><label><input type="radio" name="via" value="Anruf"><span>Anruf</span></label></div>
@@ -421,18 +421,9 @@
       <input id="fHp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <label class="check"><input type="checkbox" id="fPrivacy"> <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden (<a href="datenschutz/" target="_blank">Datenschutzerklärung</a>).</span></label>
       <p class="trust-line">Nachricht ist vorbereitet, in WhatsApp nur noch auf Senden tippen.<br>Kostenlos · unverbindlich</p>
+      <p class="wa-hint" id="waHint" style="display:none" role="status">WhatsApp hat sich nicht geöffnet? Tippe einfach nochmal auf „Per WhatsApp senden“.</p>
     </div>
 
-    <div class="f-step" data-step="6">
-      <div class="thanks">
-        <div class="ok">✓</div>
-        <p class="fh" id="thxTitle">Nur noch senden!</p>
-        <p class="hint">Deine Nachricht an Sia ist in WhatsApp vorbereitet. Tippe dort nur noch auf <b>Senden</b>, erst dann kommt sie bei Sia an. Sie meldet sich innerhalb von 24 Stunden.</p>
-                <p class="hint" id="thxFile" style="display:none;margin-top:14px">Dein Referenzbild kann nicht automatisch mitgeschickt werden. Schick es Sia bitte direkt im WhatsApp-Chat hinterher.</p>
-        <button class="btn btn-ghost btn-block" style="margin-top:10px;color:#3a332f;border-color:#cbbfae" id="thxBack">Zurück zur Seite</button>
-        <p class="thx-again">WhatsApp hat sich nicht geöffnet? <a id="thxWa" href="https://wa.me/491626328342">Hier tippen</a></p>
-      </div>
-    </div>
   </div>
   <div class="f-foot" id="fFoot">
     <button class="btn back" id="fBack">Zurück</button>
@@ -719,10 +710,9 @@
   }
   function render(){
     [].forEach.call(document.querySelectorAll(".f-step"), function(s){ s.className = "f-step" + (+s.getAttribute("data-step") === step ? " active" : ""); });
-    var done = step > TOTAL;
-    document.getElementById("fBar").style.width = (done ? 100 : ((step - 1) / TOTAL * 100 + 6)) + "%";
-    document.getElementById("fCount").textContent = done ? "Anfrage vollständig" : "Schritt " + step + " von " + TOTAL;
-    document.getElementById("fFoot").style.display = done ? "none" : "";
+    document.getElementById("fBar").style.width = ((step - 1) / TOTAL * 100 + 6) + "%";
+    document.getElementById("fCount").textContent = "Schritt " + step + " von " + TOTAL;
+    document.getElementById("fFoot").style.display = "";
     document.getElementById("fBack").style.visibility = step === 1 ? "hidden" : "visible";
     document.getElementById("fNext").style.display = step === 5 ? "" : "none";
     if(step === 1){ document.getElementById("fFoot").style.display = state.styles.length ? "" : "none"; document.getElementById("fNext").style.display = state.styles.length ? "" : "none"; }
@@ -735,13 +725,12 @@
   }
   function go(d){
     if(d > 0 && !valid()) return;
+    if(d > 0 && step === TOTAL){ finish(); return; }
     step = Math.max(1, step + d);
-    if(step === 6) finish();
     render();
-    if(step === 6) openWa();
   }
   /* Fertige WhatsApp-Nachricht an Sia mit allen Angaben (ohne Emojis, die gehen über wa.me kaputt) */
-  var WA_NUMBER = "491626328342", waText = "";
+  var WA_NUMBER = "491626328342", waText = "", lastSaved = "";
   function waHref(){ return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(waText); }
   function buildMessage(name, hasFile){
     var via = document.querySelector('input[name="via"]:checked').value, idea = document.getElementById("fIdea").value.trim();
@@ -773,22 +762,22 @@
       }, 2500);
     } else if(!window.open(web, "_blank")) location.href = web;
   }
-  document.getElementById("thxWa").onclick = function(e){ e.preventDefault(); openWa(); };
+  document.getElementById("fFile").addEventListener("change", function(){ document.getElementById("fileHint").style.display = this.files.length ? "" : "none"; });
   function finish(){
     var name = document.getElementById("fName").value.trim();
     var hasFile = document.getElementById("fFile").files.length > 0;
-    document.getElementById("thxTitle").textContent = "Nur noch senden, " + name + "!";
-    document.getElementById("thxFile").style.display = hasFile ? "" : "none";
     waText = buildMessage(name, hasFile);
-    document.getElementById("thxWa").href = waHref();
     // Anfrage zusätzlich in Lex Lines Enterprise speichern (geht nicht verloren, falls nicht per WhatsApp gesendet wird)
     try {
       var payload = JSON.stringify({ name: name, contact: document.getElementById("fContact").value.trim(),
         style: state.styles.join(", ") + (state.motif ? " (Motiv " + state.motif + ")" : ""), zones: state.zones.join(", "),
         size: stripTags(state.size), time: state.time, idea: document.getElementById("fIdea").value.trim(),
         page: location.href.split("#")[0], hp: document.getElementById("fHp").value });
-      if (window.fetch) fetch("https://app.lexlines.de/api/tattoo_anfrage.php", { method: "POST", headers: { "Content-Type": "text/plain" }, body: payload, keepalive: true, mode: "cors" }).catch(function(){});
+      if (window.fetch && payload !== lastSaved) fetch("https://app.lexlines.de/api/tattoo_anfrage.php", { method: "POST", headers: { "Content-Type": "text/plain" }, body: payload, keepalive: true, mode: "cors" }).catch(function(){});
+      lastSaved = payload;
     } catch(e) {}
+    openWa();
+    setTimeout(function(){ var h = document.getElementById("waHint"); h.style.display = ""; if(h.scrollIntoView) h.scrollIntoView(false); }, 1500);
   }
   document.getElementById("fNext").onclick = function(){ go(1); };
   document.getElementById("fBack").onclick = function(){ go(-1); };
@@ -798,13 +787,11 @@
     if(pre.style) state.styles = [pre.style];
     if(pre.motif) state.motif = pre.motif;
     paint(oS, "styles", true); paint(oS2, "styles", true);
-    step = 1;
-    if(step > 5) step = 1;
+    step = 1; document.getElementById("waHint").style.display = "none";
     funnelOpen = true; funnel.className = "funnel open"; document.body.style.overflow = "hidden"; onScroll(); render();
   }
-  function closeFunnel(){ funnelOpen = false; funnel.className = "funnel"; document.body.style.overflow = ""; onScroll(); if(step === 6){ step = 1; } }
+  function closeFunnel(){ funnelOpen = false; funnel.className = "funnel"; document.body.style.overflow = ""; onScroll(); }
   document.getElementById("fClose").onclick = closeFunnel;
-  document.getElementById("thxBack").onclick = closeFunnel;
   [].forEach.call(document.querySelectorAll("[data-funnel]"), function(b){ b.onclick = function(){ openFunnel(); }; });
   function hashOpen(){ var hs = location.hash, v; if(hs.indexOf("#anfrage") !== 0) return;
     if(hs.indexOf("#anfrage-stil=") === 0){ v = decodeURIComponent(hs.substr(14)); openFunnel({style:v}); }
