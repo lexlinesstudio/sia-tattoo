@@ -21,7 +21,7 @@
 <link rel="preload" href="fonts/italiana-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="media/hero-poster.jpg" fetchpriority="high">
-<link rel="stylesheet" href="site.css?v=41">
+<link rel="stylesheet" href="site.css?v=42">
 </head>
 <body>
 
@@ -412,12 +412,13 @@
       <div class="urgent" id="urgent"><b>Gute Wahl:</b> Schick die Anfrage heute ab, dann melde ich mich mit den nächsten freien Terminen bei dir.</div>
       <div class="summary" id="summary" style="margin-top:12px"></div>
       <div class="field"><label for="fIdea">Deine Idee in 1–2 Sätzen</label><textarea id="fIdea" placeholder="z. B. feiner Blumenzweig mit dem Geburtsdatum meiner Tochter"></textarea></div>
-      <div class="field"><label for="fFile">Referenzbild (optional)</label><input type="file" id="fFile" accept="image/*"><p class="file-hint" id="fileHint" style="display:none">Schick das Bild bitte gleich im WhatsApp-Chat mit, es wird nicht automatisch übertragen.</p></div>
+      <div class="field"><label for="fFile">Referenzbild (optional)</label><input type="file" id="fFile" accept="image/*"><p class="hint" id="fFileInfo" role="status" style="margin:8px 0 0">Dein Bild kommt automatisch mit in die WhatsApp.</p></div>
       <div class="field"><label for="fName">Vorname</label><input id="fName" autocomplete="given-name" placeholder="Dein Vorname"></div>
       <div class="field"><label>Wie soll ich dich kontaktieren?</label>
         <div class="seg"><label><input type="radio" name="via" value="WhatsApp" checked><span>WhatsApp</span></label><label><input type="radio" name="via" value="E-Mail"><span>E-Mail</span></label><label><input type="radio" name="via" value="Anruf"><span>Anruf</span></label></div>
       </div>
-      <div class="field"><label for="fContact" id="fContactLabel">Handynummer</label><input id="fContact" type="tel" autocomplete="tel" placeholder="0170 1234567"></div>
+      <div class="field"><label for="fContact" id="fContactLabel">Handynummer (freiwillig)</label><input id="fContact" type="tel" autocomplete="tel" placeholder="0170 1234567"></div>
+      <p class="hint" id="fContactInfo" style="margin:-6px 0 14px">Dann kann ich mich auch melden, falls deine WhatsApp nicht ankommt.</p>
       <input id="fHp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <label class="check"><input type="checkbox" id="fPrivacy"> <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden (<a href="datenschutz/" target="_blank">Datenschutzerklärung</a>).</span></label>
       <p class="trust-line">Nachricht ist vorbereitet, in WhatsApp nur noch auf Senden tippen.<br>Kostenlos · unverbindlich</p>
@@ -687,25 +688,62 @@
   [].forEach.call(document.querySelectorAll('input[name="via"]'), function(r){
     r.onchange = function(){
       var mail = r.value === "E-Mail", inp = document.getElementById("fContact");
-      document.getElementById("fContactLabel").textContent = mail ? "E-Mail-Adresse" : "Handynummer";
+      document.getElementById("fContactLabel").textContent = mail ? "E-Mail-Adresse" : r.value === "Anruf" ? "Handynummer" : "Handynummer (freiwillig)";
+      document.getElementById("fContactInfo").style.display = r.value === "WhatsApp" ? "" : "none";
       inp.type = mail ? "email" : "tel"; inp.placeholder = mail ? "name@beispiel.de" : "0170 1234567"; update();
     };
   });
   ["fName","fContact","fPrivacy"].forEach(function(id){ var n = document.getElementById(id); n.addEventListener("input", update); n.addEventListener("change", update); });
 
+  /* Referenzbild: im Browser verkleinern und nach der Einwilligung übertragen, der Link kommt in die WhatsApp */
+  var refData = "", refUrl = "", refRun = 0, refJob = null, sending = false;
+  function fileInfo(t){ document.getElementById("fFileInfo").textContent = t; }
+  function uploadRef(){
+    if(!refData || refUrl || refJob || !window.fetch || !document.getElementById("fPrivacy").checked) return;
+    var run = refRun;
+    refJob = fetch("https://lexlines.de/api/tattoo-vorschau.php", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ image: refData, type: "referenz" }) })
+      .then(function(r){ return r.json(); })
+      .then(function(d){ if(run === refRun && d.ok && d.url) refUrl = d.url; })
+      .catch(function(){}).then(function(){ if(run === refRun) refJob = null; });
+  }
+  document.getElementById("fFile").addEventListener("change", function(){
+    var file = this.files[0], run = ++refRun;
+    refData = ""; refUrl = ""; refJob = null;
+    if(!file){ fileInfo("Dein Bild kommt automatisch mit in die WhatsApp."); return; }
+    fileInfo("Bild wird vorbereitet …");
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function(){
+      URL.revokeObjectURL(url); if(run !== refRun) return;
+      var k = Math.min(1, 1400 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas"), x = c.getContext("2d"), q = [0.82, 0.68, 0.52, 0.38], i;
+      c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+      x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+      for(i = 0; i < q.length; i++){ refData = c.toDataURL("image/jpeg", q[i]); if(refData.length <= 700000) break; }
+      fileInfo("Bild ist dabei ✓"); uploadRef();
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); if(run === refRun) fileInfo("Dieses Bild lässt sich nicht öffnen. Schick es mir einfach gleich in WhatsApp mit."); };
+    img.src = url;
+  });
+  document.getElementById("fPrivacy").addEventListener("change", uploadRef);
+
+  function contactOk(){
+    var v = document.getElementById("fContact").value.trim(), via = document.querySelector('input[name="via"]:checked').value;
+    if(via === "E-Mail") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if(via === "WhatsApp" && !v) return true;
+    return v.replace(/\D/g, "").length >= 7;
+  }
   function valid(){
     if(step === 1) return state.styles.length > 0;
     if(step === 2) return state.zones.length > 0;
     if(step === 3) return !!state.size;
     if(step === 4) return !!state.time;
-    if(step === 5) return document.getElementById("fName").value.trim() && document.getElementById("fContact").value.trim().length > 4 && document.getElementById("fPrivacy").checked;
+    if(step === 5) return document.getElementById("fName").value.trim() && contactOk() && document.getElementById("fPrivacy").checked;
     return true;
   }
   function stripTags(h){ return h.replace(/<[^>]+>/g, ""); }
   function update(){
     var nx = document.getElementById("fNext");
-    nx.disabled = !valid();
-    nx.textContent = step === 5 ? "Per WhatsApp senden" : "Weiter";
+    nx.disabled = sending || !valid();
+    nx.textContent = step === 5 ? (sending ? "Bild wird übertragen …" : "Per WhatsApp senden") : "Weiter";
     document.getElementById("urgent").className = "urgent" + (state.time === "So bald wie möglich" ? " show" : "");
   }
   function render(){
@@ -724,8 +762,16 @@
     update();
   }
   function go(d){
-    if(d > 0 && !valid()) return;
-    if(d > 0 && step === TOTAL){ finish(); return; }
+    if(sending || (d > 0 && !valid())) return;
+    if(d > 0 && step === TOTAL){
+      uploadRef();
+      if(refJob){
+        sending = true; update();
+        Promise.race([refJob, new Promise(function(ok){ setTimeout(ok, 8000); })]).then(function(){ sending = false; update(); finish(); });
+        return;
+      }
+      finish(); return;
+    }
     step = Math.max(1, step + d);
     render();
   }
@@ -742,8 +788,10 @@
       "Größe: " + stripTags(state.size),
       "Wunschtermin: " + state.time];
     if(idea) lines.push("Meine Idee: " + idea);
-    lines.push("Kontakt: " + via + ", " + document.getElementById("fContact").value.trim());
-    if(hasFile) lines.push("Referenzbild: schicke ich dir gleich hier im Chat");
+    var contact = document.getElementById("fContact").value.trim();
+    if(contact) lines.push("Kontakt: " + via + ", " + contact);
+    if(refUrl) lines.push("", "Mein Referenzbild: " + refUrl);
+    else if(hasFile) lines.push("Referenzbild: schicke ich dir gleich hier im Chat");
     lines.push("", "Liebe Grüße", name);
     return lines.join("\n");
   }
@@ -762,18 +810,20 @@
       }, 2500);
     } else if(!window.open(web, "_blank")) location.href = web;
   }
-  document.getElementById("fFile").addEventListener("change", function(){ document.getElementById("fileHint").style.display = this.files.length ? "" : "none"; });
   function finish(){
     var name = document.getElementById("fName").value.trim();
     var hasFile = document.getElementById("fFile").files.length > 0;
+    if(hasFile && refData && !refUrl) fileInfo("Dein Bild konnte nicht übertragen werden. Schick es mir bitte direkt im WhatsApp-Chat mit.");
     waText = buildMessage(name, hasFile);
     // Anfrage zusätzlich in Lex Lines Enterprise speichern (geht nicht verloren, falls nicht per WhatsApp gesendet wird)
     try {
-      var payload = JSON.stringify({ name: name, contact: document.getElementById("fContact").value.trim(),
+      var contact = document.getElementById("fContact").value.trim();
+      if(contact.indexOf("@") < 0) contact = contact.replace(/[^\d+]/g, "");
+      var payload = JSON.stringify({ name: name, contact: contact, image: refUrl,
         style: state.styles.join(", ") + (state.motif ? " (Motiv " + state.motif + ")" : ""), zones: state.zones.join(", "),
         size: stripTags(state.size), time: state.time, idea: document.getElementById("fIdea").value.trim(),
         page: location.href.split("#")[0], hp: document.getElementById("fHp").value });
-      if (window.fetch && payload !== lastSaved) fetch("https://app.lexlines.de/api/tattoo_anfrage.php", { method: "POST", headers: { "Content-Type": "text/plain" }, body: payload, keepalive: true, mode: "cors" }).catch(function(){});
+      if (window.fetch && contact && payload !== lastSaved) fetch("https://app.lexlines.de/api/tattoo_anfrage.php", { method: "POST", headers: { "Content-Type": "text/plain" }, body: payload, keepalive: true, mode: "cors" }).catch(function(){});
       lastSaved = payload;
     } catch(e) {}
     openWa();

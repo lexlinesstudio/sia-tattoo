@@ -1260,5 +1260,10 @@ h2.rv.in:after,.fh.rv.in:after{width:80px}
 }
 .funnel .f-foot .next{font-size:13.5px;letter-spacing:.02em;padding-left:8px;padding-right:8px;white-space:nowrap}
 .wa-hint{margin-top:16px;padding:14px;background:#fff;border-radius:12px;font-size:15px;line-height:1.45;color:#171513;text-align:center}
-.file-hint{margin-top:8px;font-size:14px;line-height:1.45;color:#4f4740}
 @media (max-width:374px){.funnel .f-foot .next{font-size:12.5px}}
+
+@font-face{font-family:"Montserrat Kraeftig";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/montserrat-600-latin.woff2) format("woff2")}
+/* Anfrage-Funnel: Überschriften in kräftiger, gut lesbarer Schrift, Hinweise dunkler */
+.funnel .f-step .fh{font-family:"Montserrat Kraeftig",Arial,sans-serif !important;font-weight:600 !important;font-size:25px !important;letter-spacing:0;word-spacing:normal;-webkit-text-stroke:0}
+.funnel .f-step .hint,.funnel .f-count,.funnel .trust-line,.funnel .check span{color:#4a423c}
+.funnel .f-step .hint,.funnel .trust-line,.funnel .check span{font-weight:400}
