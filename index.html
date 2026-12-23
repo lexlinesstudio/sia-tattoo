@@ -408,7 +408,7 @@
 
     <div class="f-step" data-step="5">
       <p class="fh">Fast geschafft</p>
-      <p class="hint">Erzähl mir kurz deine Idee. Ich melde mich innerhalb von 24 Stunden.</p>
+      <p class="hint">Erzähl mir kurz deine Idee. Danach öffnet sich WhatsApp mit deiner fertigen Nachricht an mich.</p>
       <div class="urgent" id="urgent"><b>Gute Wahl:</b> Schick die Anfrage heute ab, dann melde ich mich mit den nächsten freien Terminen bei dir.</div>
       <div class="summary" id="summary" style="margin-top:12px"></div>
       <div class="field"><label for="fIdea">Deine Idee in 1–2 Sätzen</label><textarea id="fIdea" placeholder="z. B. feiner Blumenzweig mit dem Geburtsdatum meiner Tochter"></textarea></div>
@@ -420,16 +420,17 @@
       <div class="field"><label for="fContact" id="fContactLabel">Handynummer</label><input id="fContact" type="tel" autocomplete="tel" placeholder="0170 1234567"></div>
       <input id="fHp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <label class="check"><input type="checkbox" id="fPrivacy"> <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden (<a href="datenschutz/" target="_blank">Datenschutzerklärung</a>).</span></label>
-      <p class="trust-line">Kostenlos · unverbindlich · kein automatischer Termin</p>
+      <p class="trust-line">Nachricht ist vorbereitet, in WhatsApp nur noch auf Senden tippen.<br>Kostenlos · unverbindlich</p>
     </div>
 
     <div class="f-step" data-step="6">
       <div class="thanks">
         <div class="ok">✓</div>
-        <p class="fh" id="thxTitle">Danke!</p>
-        <p class="hint">Fast geschafft: Tippe auf den Button, dann geht deine Anfrage per WhatsApp an Sia. Sie meldet sich innerhalb von 24 Stunden.</p>
-        <a class="btn btn-primary btn-block" id="thxWa" href="https://wa.me/491626328342">Anfrage per WhatsApp senden</a>
-        <button class="btn btn-ghost btn-block" style="margin-top:10px" id="thxBack">Zurück zur Seite</button>
+        <p class="fh" id="thxTitle">Nur noch senden!</p>
+        <p class="hint">Deine Nachricht an Sia ist in WhatsApp vorbereitet. Tippe dort nur noch auf <b>Senden</b>, erst dann kommt sie bei Sia an. Sie meldet sich innerhalb von 24 Stunden.</p>
+        <a class="btn btn-primary btn-block" id="thxWa" href="https://wa.me/491626328342">WhatsApp nochmal öffnen</a>
+        <p class="hint" id="thxFile" style="display:none;margin-top:14px">Dein Referenzbild kann nicht automatisch mitgeschickt werden. Schick es Sia bitte direkt im WhatsApp-Chat hinterher.</p>
+        <button class="btn btn-ghost btn-block" style="margin-top:10px;color:#3a332f;border-color:#cbbfae" id="thxBack">Zurück zur Seite</button>
       </div>
     </div>
   </div>
@@ -713,7 +714,7 @@
   function update(){
     var nx = document.getElementById("fNext");
     nx.disabled = !valid();
-    nx.textContent = step === 5 ? "Anfrage senden" : "Weiter";
+    nx.textContent = step === 5 ? "Per WhatsApp senden" : "Weiter";
     document.getElementById("urgent").className = "urgent" + (state.time === "So bald wie möglich" ? " show" : "");
   }
   function render(){
@@ -737,12 +738,49 @@
     step = Math.max(1, step + d);
     if(step === 6) finish();
     render();
+    if(step === 6) openWa();
   }
+  /* Fertige WhatsApp-Nachricht an Sia mit allen Angaben (ohne Emojis, die gehen über wa.me kaputt) */
+  var WA_NUMBER = "491626328342", waText = "";
+  function waHref(){ return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(waText); }
+  function buildMessage(name, hasFile){
+    var via = document.querySelector('input[name="via"]:checked').value, idea = document.getElementById("fIdea").value.trim();
+    var lines = ["Hallo Sia, ich bin " + name + ".", "",
+      "Ich habe gerade das Tattoo-Formular auf sia-tattoo.de ausgefüllt und möchte gerne einen Termin vereinbaren.", "",
+      "Meine Angaben:",
+      "Stil: " + state.styles.join(", ") + (state.motif ? " (Motiv " + state.motif + ")" : ""),
+      "Körperstelle: " + state.zones.join(", "),
+      "Größe: " + stripTags(state.size),
+      "Wunschtermin: " + state.time];
+    if(idea) lines.push("Meine Idee: " + idea);
+    lines.push("Kontakt: " + via + ", " + document.getElementById("fContact").value.trim());
+    if(hasFile) lines.push("Referenzbild: schicke ich dir gleich hier im Chat");
+    lines.push("", "Liebe Grüße", name);
+    return lines.join("\n");
+  }
+  /* Öffnet WhatsApp wie bei Brow-Check und Haaranalyse auf lexlines.de: am Handy direkt die App, sonst wa.me */
+  function openWa(){
+    var web = waHref(), q = "send?phone=" + WA_NUMBER + "&text=" + encodeURIComponent(waText), ua = navigator.userAgent;
+    if(/Android/i.test(ua)){
+      location.href = "intent://" + q + "#Intent;scheme=whatsapp;S.browser_fallback_url=" + encodeURIComponent(web) + ";end";
+    } else if(/iPhone|iPad|iPod/i.test(ua)){
+      var left = false, mark = function(){ left = true; };
+      window.addEventListener("pagehide", mark); window.addEventListener("blur", mark); document.addEventListener("visibilitychange", mark);
+      location.href = "whatsapp://" + q;
+      setTimeout(function(){
+        window.removeEventListener("pagehide", mark); window.removeEventListener("blur", mark); document.removeEventListener("visibilitychange", mark);
+        if(!left && document.visibilityState === "visible") location.href = web;
+      }, 2500);
+    } else if(!window.open(web, "_blank")) location.href = web;
+  }
+  document.getElementById("thxWa").onclick = function(e){ e.preventDefault(); openWa(); };
   function finish(){
     var name = document.getElementById("fName").value.trim();
-    document.getElementById("thxTitle").textContent = "Danke, " + name + "!";
-    var txt = "Hallo Sia, ich habe gerade eine Tattoo-Anfrage geschickt: " + state.styles.join(", ") + (state.motif ? " (Motiv " + state.motif + ")" : "") + ", " + state.zones.join(", ") + ", " + stripTags(state.size) + ", " + state.time + ".";
-    document.getElementById("thxWa").setAttribute("data-text", txt);
+    var hasFile = document.getElementById("fFile").files.length > 0;
+    document.getElementById("thxTitle").textContent = "Nur noch senden, " + name + "!";
+    document.getElementById("thxFile").style.display = hasFile ? "" : "none";
+    waText = buildMessage(name, hasFile);
+    document.getElementById("thxWa").href = waHref();
     // Anfrage zusätzlich in Lex Lines Enterprise speichern (geht nicht verloren, falls nicht per WhatsApp gesendet wird)
     try {
       var payload = JSON.stringify({ name: name, contact: document.getElementById("fContact").value.trim(),
@@ -751,7 +789,6 @@
         page: location.href.split("#")[0], hp: document.getElementById("fHp").value });
       if (window.fetch) fetch("https://app.lexlines.de/api/tattoo_anfrage.php", { method: "POST", headers: { "Content-Type": "text/plain" }, body: payload, keepalive: true, mode: "cors" }).catch(function(){});
     } catch(e) {}
-    document.getElementById("thxWa").href = "https://api.whatsapp.com/send?phone=491626328342&text=" + encodeURIComponent(txt + " Ich heiße " + name + ".");
   }
   document.getElementById("fNext").onclick = function(){ go(1); };
   document.getElementById("fBack").onclick = function(){ go(-1); };
