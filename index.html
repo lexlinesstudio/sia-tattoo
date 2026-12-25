@@ -703,7 +703,7 @@
   function uploadRef(){
     if(!LIVE || !refData || refUrl || refJob || !window.fetch || !document.getElementById("fPrivacy").checked) return;
     var run = refRun;
-    refJob = fetch("https://lexlines.de/api/tattoo-vorschau.php", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ image: refData, type: "referenz" }) })
+    refJob = fetch("https://app.lexlines.de/api/referenz.php", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ image: refData }) })
       .then(function(r){ return r.json(); })
       .then(function(d){ if(run === refRun && d.ok && d.url) refUrl = d.url; })
       .catch(function(){}).then(function(){ if(run === refRun) refJob = null; });
