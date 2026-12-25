@@ -21,7 +21,7 @@
 <link rel="preload" href="fonts/italiana-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="media/hero-poster.jpg" fetchpriority="high">
-<link rel="stylesheet" href="site.css?v=41">
+<link rel="stylesheet" href="site.css?v=42">
 </head>
 <body>
 
@@ -422,18 +422,9 @@
       <input id="fHp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <label class="check"><input type="checkbox" id="fPrivacy"> <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden (<a href="datenschutz/" target="_blank">Datenschutzerklärung</a>).</span></label>
       <p class="trust-line">Nachricht ist vorbereitet, in WhatsApp nur noch auf Senden tippen.<br>Kostenlos · unverbindlich</p>
+      <p class="wa-hint" id="waHint" style="display:none" role="status">WhatsApp hat sich nicht geöffnet? Tippe einfach nochmal auf „Per WhatsApp senden“.</p>
     </div>
 
-    <div class="f-step" data-step="6">
-      <div class="thanks">
-        <div class="ok">✓</div>
-        <p class="fh" id="thxTitle">Nur noch senden!</p>
-        <p class="hint">Deine Nachricht an Sia ist in WhatsApp vorbereitet. Tippe dort nur noch auf <b>Senden</b>, erst dann kommt sie bei Sia an. Sie meldet sich innerhalb von 24 Stunden.</p>
-        <a class="btn btn-primary btn-block" id="thxWa" href="https://wa.me/491626328342">WhatsApp nochmal öffnen</a>
-        <p class="hint" id="thxFile" style="display:none;margin-top:14px">Dein Referenzbild konnte nicht übertragen werden. Schick es Sia bitte direkt im WhatsApp-Chat hinterher.</p>
-        <button class="btn btn-ghost btn-block" style="margin-top:10px;color:#3a332f;border-color:#cbbfae" id="thxBack">Zurück zur Seite</button>
-      </div>
-    </div>
   </div>
   <div class="f-foot" id="fFoot">
     <button class="btn back" id="fBack">Zurück</button>
@@ -705,10 +696,12 @@
   ["fName","fContact","fPrivacy"].forEach(function(id){ var n = document.getElementById(id); n.addEventListener("input", update); n.addEventListener("change", update); });
 
   /* Referenzbild: im Browser verkleinern und nach der Einwilligung übertragen, der Link kommt in die WhatsApp */
+  /* Speichern und Bild-Übertragung nur auf der echten Seite, nicht in Vorschauen */
+  var LIVE = /(^|\.)sia-tattoo\.de$/.test(location.hostname);
   var refData = "", refUrl = "", refRun = 0, refJob = null, sending = false;
   function fileInfo(t){ document.getElementById("fFileInfo").textContent = t; }
   function uploadRef(){
-    if(!refData || refUrl || refJob || !window.fetch || !document.getElementById("fPrivacy").checked) return;
+    if(!LIVE || !refData || refUrl || refJob || !window.fetch || !document.getElementById("fPrivacy").checked) return;
     var run = refRun;
     refJob = fetch("https://app.lexlines.de/api/referenz.php", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ image: refData }) })
       .then(function(r){ return r.json(); })
@@ -757,10 +750,9 @@
   }
   function render(){
     [].forEach.call(document.querySelectorAll(".f-step"), function(s){ s.className = "f-step" + (+s.getAttribute("data-step") === step ? " active" : ""); });
-    var done = step > TOTAL;
-    document.getElementById("fBar").style.width = (done ? 100 : ((step - 1) / TOTAL * 100 + 6)) + "%";
-    document.getElementById("fCount").textContent = done ? "Anfrage vollständig" : "Schritt " + step + " von " + TOTAL;
-    document.getElementById("fFoot").style.display = done ? "none" : "";
+    document.getElementById("fBar").style.width = ((step - 1) / TOTAL * 100 + 6) + "%";
+    document.getElementById("fCount").textContent = "Schritt " + step + " von " + TOTAL;
+    document.getElementById("fFoot").style.display = "";
     document.getElementById("fBack").style.visibility = step === 1 ? "hidden" : "visible";
     document.getElementById("fNext").style.display = step === 5 ? "" : "none";
     if(step === 1){ document.getElementById("fFoot").style.display = state.styles.length ? "" : "none"; document.getElementById("fNext").style.display = state.styles.length ? "" : "none"; }
@@ -773,24 +765,20 @@
   }
   function go(d){
     if(sending || (d > 0 && !valid())) return;
-    if(d > 0 && step === 5){
+    if(d > 0 && step === TOTAL){
       uploadRef();
       if(refJob){
         sending = true; update();
-        Promise.race([refJob, new Promise(function(ok){ setTimeout(ok, 8000); })]).then(function(){ sending = false; advance(1); });
+        Promise.race([refJob, new Promise(function(ok){ setTimeout(ok, 8000); })]).then(function(){ sending = false; update(); finish(); });
         return;
       }
+      finish(); return;
     }
-    advance(d);
-  }
-  function advance(d){
     step = Math.max(1, step + d);
-    if(step === 6) finish();
     render();
-    if(step === 6) openWa();
   }
   /* Fertige WhatsApp-Nachricht an Sia mit allen Angaben (ohne Emojis, die gehen über wa.me kaputt) */
-  var WA_NUMBER = "491626328342", waText = "";
+  var WA_NUMBER = "491626328342", waText = "", lastSaved = "";
   function waHref(){ return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(waText); }
   function buildMessage(name, hasFile){
     var via = document.querySelector('input[name="via"]:checked').value, idea = document.getElementById("fIdea").value.trim();
@@ -824,14 +812,11 @@
       }, 2500);
     } else if(!window.open(web, "_blank")) location.href = web;
   }
-  document.getElementById("thxWa").onclick = function(e){ e.preventDefault(); openWa(); };
   function finish(){
     var name = document.getElementById("fName").value.trim();
     var hasFile = document.getElementById("fFile").files.length > 0;
-    document.getElementById("thxTitle").textContent = "Nur noch senden, " + name + "!";
-    document.getElementById("thxFile").style.display = hasFile && !refUrl ? "" : "none";
+    if(hasFile && refData && !refUrl) fileInfo("Dein Bild konnte nicht übertragen werden. Schick es mir bitte direkt im WhatsApp-Chat mit.");
     waText = buildMessage(name, hasFile);
-    document.getElementById("thxWa").href = waHref();
     // Anfrage zusätzlich in Lex Lines Enterprise speichern (geht nicht verloren, falls nicht per WhatsApp gesendet wird)
     try {
       var contact = document.getElementById("fContact").value.trim();
@@ -840,8 +825,11 @@
         style: state.styles.join(", ") + (state.motif ? " (Motiv " + state.motif + ")" : ""), zones: state.zones.join(", "),
         size: stripTags(state.size), time: state.time, idea: document.getElementById("fIdea").value.trim(),
         page: location.href.split("#")[0], hp: document.getElementById("fHp").value });
-      if (window.fetch && contact) fetch("https://app.lexlines.de/api/tattoo_anfrage.php", { method: "POST", headers: { "Content-Type": "text/plain" }, body: payload, keepalive: true, mode: "cors" }).catch(function(){});
+      if (LIVE && window.fetch && contact && payload !== lastSaved) fetch("https://app.lexlines.de/api/tattoo_anfrage.php", { method: "POST", headers: { "Content-Type": "text/plain" }, body: payload, keepalive: true, mode: "cors" }).catch(function(){});
+      lastSaved = payload;
     } catch(e) {}
+    openWa();
+    setTimeout(function(){ var h = document.getElementById("waHint"); h.style.display = ""; if(h.scrollIntoView) h.scrollIntoView(false); }, 1500);
   }
   document.getElementById("fNext").onclick = function(){ go(1); };
   document.getElementById("fBack").onclick = function(){ go(-1); };
@@ -851,13 +839,11 @@
     if(pre.style) state.styles = [pre.style];
     if(pre.motif) state.motif = pre.motif;
     paint(oS, "styles", true); paint(oS2, "styles", true);
-    step = 1;
-    if(step > 5) step = 1;
+    step = 1; document.getElementById("waHint").style.display = "none";
     funnelOpen = true; funnel.className = "funnel open"; document.body.style.overflow = "hidden"; onScroll(); render();
   }
-  function closeFunnel(){ funnelOpen = false; funnel.className = "funnel"; document.body.style.overflow = ""; onScroll(); if(step === 6){ step = 1; } }
+  function closeFunnel(){ funnelOpen = false; funnel.className = "funnel"; document.body.style.overflow = ""; onScroll(); }
   document.getElementById("fClose").onclick = closeFunnel;
-  document.getElementById("thxBack").onclick = closeFunnel;
   [].forEach.call(document.querySelectorAll("[data-funnel]"), function(b){ b.onclick = function(){ openFunnel(); }; });
   function hashOpen(){ var hs = location.hash, v; if(hs.indexOf("#anfrage") !== 0) return;
     if(hs.indexOf("#anfrage-stil=") === 0){ v = decodeURIComponent(hs.substr(14)); openFunnel({style:v}); }
