@@ -696,10 +696,12 @@
   ["fName","fContact","fPrivacy"].forEach(function(id){ var n = document.getElementById(id); n.addEventListener("input", update); n.addEventListener("change", update); });
 
   /* Referenzbild: im Browser verkleinern und nach der Einwilligung übertragen, der Link kommt in die WhatsApp */
+  /* Speichern und Bild-Übertragung nur auf der echten Seite, nicht in Vorschauen */
+  var LIVE = /(^|\.)sia-tattoo\.de$/.test(location.hostname);
   var refData = "", refUrl = "", refRun = 0, refJob = null, sending = false;
   function fileInfo(t){ document.getElementById("fFileInfo").textContent = t; }
   function uploadRef(){
-    if(!refData || refUrl || refJob || !window.fetch || !document.getElementById("fPrivacy").checked) return;
+    if(!LIVE || !refData || refUrl || refJob || !window.fetch || !document.getElementById("fPrivacy").checked) return;
     var run = refRun;
     refJob = fetch("https://lexlines.de/api/tattoo-vorschau.php", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ image: refData, type: "referenz" }) })
       .then(function(r){ return r.json(); })
@@ -823,7 +825,7 @@
         style: state.styles.join(", ") + (state.motif ? " (Motiv " + state.motif + ")" : ""), zones: state.zones.join(", "),
         size: stripTags(state.size), time: state.time, idea: document.getElementById("fIdea").value.trim(),
         page: location.href.split("#")[0], hp: document.getElementById("fHp").value });
-      if (window.fetch && contact && payload !== lastSaved) fetch("https://app.lexlines.de/api/tattoo_anfrage.php", { method: "POST", headers: { "Content-Type": "text/plain" }, body: payload, keepalive: true, mode: "cors" }).catch(function(){});
+      if (LIVE && window.fetch && contact && payload !== lastSaved) fetch("https://app.lexlines.de/api/tattoo_anfrage.php", { method: "POST", headers: { "Content-Type": "text/plain" }, body: payload, keepalive: true, mode: "cors" }).catch(function(){});
       lastSaved = payload;
     } catch(e) {}
     openWa();
