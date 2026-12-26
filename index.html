@@ -432,6 +432,7 @@
   </div>
 </div>
 
+<script src="tracking.js?v=1"></script>
 <script>
 (function(){
   
@@ -476,8 +477,8 @@
   var CK = "sia_consent_v1", cc = document.getElementById("cc");
   function readC(){ try { return JSON.parse(localStorage.getItem(CK) || "null"); } catch(e){ return null; } }
   function loadMap(){ var b = document.getElementById("mapBox"); if(!b || b.getAttribute("data-on")) return; b.setAttribute("data-on", "1"); b.innerHTML = '<iframe loading="lazy" decoding="async" title="Karte: SIA Tattoo, Christofstraße 1" src="https://www.google.com/maps?q=Christofstra%C3%9Fe+1,+70806+Kornwestheim&amp;output=embed"></iframe>'; }
-  function loadGTM(){ /* Live-Seite: hier GTM-PWH3SH73 laden. In der Vorschau absichtlich deaktiviert. */ }
-  function applyC(c){ if(!c) return; if(c.media) loadMap(); if(c.stat) loadGTM(); }
+  function applyC(c){ if(!c) return; if(c.media) loadMap(); if(window.siaConsent) siaConsent(c); /* lädt GTM, siehe tracking.js */ }
+  function trk(n, p, k){ if(window.siaTrack) siaTrack(n, p, k); }
   function saveC(c){ c.t = Date.now(); try { localStorage.setItem(CK, JSON.stringify(c)); } catch(e){} cc.className = "cc"; applyC(c); }
   function showC(){ var c = readC() || {}; document.getElementById("ccStat").checked = !!c.stat; document.getElementById("ccMedia").checked = !!c.media; cc.className = "cc show"; }
   document.getElementById("ccAll").onclick = function(){ saveC({stat:true, media:true}); };
@@ -498,6 +499,7 @@
     out.textContent = ok ? "Danke, " + n + "! WhatsApp öffnet sich, bitte dort nur noch auf Senden tippen." : "Bitte Name, Telefon oder E-Mail und das Häkchen zum Datenschutz ausfüllen.";
     if(ok){ var g=function(i){var x=document.getElementById(i);return x?x.value.trim():"";};
       var t="Hallo Sia, ich bin "+n+"."+(g("cTopic")?"\nThema: "+g("cTopic"):"")+(g("cMsg")?"\n"+g("cMsg"):"")+(g("cPhone")?"\nTelefon: "+g("cPhone"):"")+(g("cMail")?"\nE-Mail: "+g("cMail"):"");
+      trk("contact_form_submit_success", {location:"kontaktformular"}, "kontaktformular");
       window.location.href="https://api.whatsapp.com/send?phone=491626328342&text="+encodeURIComponent(t); }
   };
 
@@ -585,7 +587,7 @@
   var ddT = document.getElementById("ddToggle"), dd = document.getElementById("dd"), ddA = document.getElementById("ddAmount"), ddB = document.getElementById("ddBuy");
   ddT.onclick = function(){ var o = dd.className.indexOf("open") < 0; dd.className = "dd" + (o ? " open" : ""); ddT.className = "btn btn-primary btn-block dd-toggle" + (o ? " open" : ""); ddT.setAttribute("aria-expanded", o); };
   ddA.onchange = function(){ ddB.disabled = !ddA.value; ddB.textContent = ddA.value ? "Gutschein " + ddA.value + " per WhatsApp bestellen" : "Per WhatsApp bestellen"; };
-  ddB.onclick = function(){ window.location.href = "https://api.whatsapp.com/send?phone=491626328342&text=" + encodeURIComponent("Hallo Sia, ich möchte einen Gutschein über " + ddA.value + " kaufen."); };
+  ddB.onclick = function(){ trk("gutschein_whatsapp_click", {location:"gutschein"}); window.location.href = "https://api.whatsapp.com/send?phone=491626328342&text=" + encodeURIComponent("Hallo Sia, ich möchte einen Gutschein über " + ddA.value + " kaufen."); };
 
   /* ================= FUNNEL ================= */
   var funnel = document.getElementById("funnel"), funnelOpen = false;
@@ -774,6 +776,7 @@
       }
       finish(); return;
     }
+    if(d > 0) trk("funnel_step", {funnel:"tattoo-anfrage", step_number:step, step_name:["stil","koerperstelle","groesse","zeitraum"][step - 1]}, "funnel_step_" + step);
     step = Math.max(1, step + d);
     render();
   }
@@ -828,6 +831,7 @@
       if (LIVE && window.fetch && contact && payload !== lastSaved) fetch("https://app.lexlines.de/api/tattoo_anfrage.php", { method: "POST", headers: { "Content-Type": "text/plain" }, body: payload, keepalive: true, mode: "cors" }).catch(function(){});
       lastSaved = payload;
     } catch(e) {}
+    trk("funnel_complete", {funnel:"tattoo-anfrage"}, "funnel_complete");
     openWa();
     setTimeout(function(){ var h = document.getElementById("waHint"); h.style.display = ""; if(h.scrollIntoView) h.scrollIntoView(false); }, 1500);
   }
@@ -841,6 +845,7 @@
     paint(oS, "styles", true); paint(oS2, "styles", true);
     step = 1; document.getElementById("waHint").style.display = "none";
     funnelOpen = true; funnel.className = "funnel open"; document.body.style.overflow = "hidden"; onScroll(); render();
+    trk("funnel_start", {funnel:"tattoo-anfrage"}, "funnel_start");
   }
   function closeFunnel(){ funnelOpen = false; funnel.className = "funnel"; document.body.style.overflow = ""; onScroll(); }
   document.getElementById("fClose").onclick = closeFunnel;
