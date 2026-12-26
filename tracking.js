@@ -4,7 +4,7 @@
    funnel_complete heißt: Formular ausgefüllt und WhatsApp mit fertiger Nachricht geöffnet.
    Ob in WhatsApp wirklich auf "Senden" getippt wird, kann keine Webseite sehen. */
 (function(){
-  var GTM_ID = "GTM-PWH3SH73", CK = "sia_consent_v1", d = document, w = window;
+  var GTM_ID = "GTM-5PQX9QLL", CK = "sia_consent_v1", d = document, w = window;
   var LIVE = /(^|\.)sia-tattoo\.de$/.test(location.hostname);
   var decided = false, granted = false, loaded = false, waiting = [], once = {};
   function gtag(){ w.dataLayer.push(arguments); }
