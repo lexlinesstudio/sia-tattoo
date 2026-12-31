@@ -123,7 +123,7 @@ h2.rv.in:after,.no-io h2.rv:after,
 
 /* Galerie */
 .gallery{display:grid;grid-template-columns:1fr 1fr;grid-gap:3px;margin:48px -24px 0}
-.gallery figure{position:relative;overflow:hidden;background:var(--dark2);cursor:zoom-in}
+.gallery figure{position:relative;overflow:hidden;background:var(--dark2)}
 .gallery figure:before{content:"";display:block;padding-top:128%}
 .gallery figure.wide{grid-column:span 2}
 .gallery figure.wide:before{padding-top:62%}
@@ -341,12 +341,6 @@ footer a{margin:0 10px;color:var(--muted);text-decoration:none;letter-spacing:.1
   .opt-grid{grid-template-columns:repeat(3,1fr)}
 }
 
-/* Lightbox */
-.lb{position:fixed;top:0;left:0;right:0;bottom:0;z-index:80;background:rgba(0,0,0,.94);display:none;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
-.lb.open{display:-webkit-flex;display:flex}
-.lb img{max-width:100%;max-height:88vh;object-fit:contain}
-.lb button{position:absolute;background:none;border:0;color:#fff;font-size:34px;padding:16px;cursor:pointer}
-.lb .x{top:6px;right:6px}.lb .p{left:0;top:45%}.lb .n{right:0;top:45%}
 
 /* ---------- Funnel ---------- */
 .funnel{position:fixed;top:0;left:0;right:0;bottom:0;z-index:90;background:var(--cream);color:var(--ink);display:none;-webkit-flex-direction:column;flex-direction:column}
@@ -459,7 +453,6 @@ svg.body .z.sel{fill:var(--accent-d)}
 .thanks .ok{background:#171513;font-size:26px}
 .thanks h2,
 .thanks .fh{text-align:center}
-.lb img{max-height:86vh}
 
 section,#kontakt{scroll-margin-top:70px}
 
@@ -597,7 +590,7 @@ main > section > .wrap,main > section > .slides,main > section > .quote{position
 .slide-track{display:-webkit-flex;display:flex;width:-webkit-max-content;width:max-content;-webkit-animation:slL 48s linear infinite;animation:slL 48s linear infinite;will-change:transform}
 .slide-row.to-right .slide-track{-webkit-animation-name:slR;animation-name:slR}
 .slide-row:hover .slide-track{-webkit-animation-play-state:paused;animation-play-state:paused}
-.slide{position:relative;-webkit-flex:0 0 auto;flex:0 0 auto;width:46vw;height:58vw;max-width:300px;max-height:380px;margin-right:6px;overflow:hidden;background:#0c0e14;cursor:zoom-in;border-radius:10px}
+.slide{position:relative;-webkit-flex:0 0 auto;flex:0 0 auto;width:46vw;height:58vw;max-width:300px;max-height:380px;margin-right:6px;overflow:hidden;background:#0c0e14;border-radius:10px}
 .slide img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;-webkit-transition:-webkit-transform 1.2s ease;transition:transform 1.2s ease}
 .slide:hover img{-webkit-transform:scale(1.05);transform:scale(1.05)}
 @-webkit-keyframes slL{from{-webkit-transform:translate3d(0,0,0)}to{-webkit-transform:translate3d(-50%,0,0)}}
