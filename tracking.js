@@ -1,7 +1,8 @@
 /* Tracking für sia-tattoo.de: Google Tag Manager lädt erst nach Einwilligung "Statistik".
    Ereignisse (dataLayer), keine personenbezogenen Daten:
-   funnel_start, funnel_step, funnel_complete, whatsapp_lead_click, tel_lead_click, contact_form_submit_success, gutschein_whatsapp_click
-   funnel_complete heißt: Formular ausgefüllt und WhatsApp mit fertiger Nachricht geöffnet.
+   funnel_start, funnel_step, funnel_complete, funnel_whatsapp_click, whatsapp_lead_click, tel_lead_click, contact_form_submit_success, gutschein_whatsapp_click
+   funnel_complete heißt: alle Fragen beantwortet, letzter Schritt erreicht.
+   funnel_whatsapp_click heißt: am Ende auf "Per WhatsApp senden" getippt, WhatsApp öffnet sich mit fertiger Nachricht.
    Ob in WhatsApp wirklich auf "Senden" getippt wird, kann keine Webseite sehen. */
 (function(){
   var GTM_ID = "GTM-5PQX9QLL", CK = "sia_consent_v1", d = document, w = window;

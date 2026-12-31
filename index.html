@@ -762,6 +762,7 @@
     }
     if(d > 0) trk("funnel_step", {funnel:"tattoo-anfrage", step_number:step, step_name:["stil","koerperstelle","groesse","zeitraum"][step - 1]}, "funnel_step_" + step);
     step = Math.max(1, step + d);
+    if(d > 0 && step === TOTAL) trk("funnel_complete", {funnel:"tattoo-anfrage"}, "funnel_complete");
     render();
   }
   /* Fertige WhatsApp-Nachricht an Sia mit allen Angaben (ohne Emojis, die gehen über wa.me kaputt) */
@@ -815,7 +816,7 @@
       if (LIVE && window.fetch && contact && payload !== lastSaved) fetch("https://app.lexlines.de/api/tattoo_anfrage.php", { method: "POST", headers: { "Content-Type": "text/plain" }, body: payload, keepalive: true, mode: "cors" }).catch(function(){});
       lastSaved = payload;
     } catch(e) {}
-    trk("funnel_complete", {funnel:"tattoo-anfrage"}, "funnel_complete");
+    trk("funnel_whatsapp_click", {funnel:"tattoo-anfrage"}, "funnel_whatsapp_click");
     openWa();
     setTimeout(function(){ var h = document.getElementById("waHint"); h.style.display = ""; if(h.scrollIntoView) h.scrollIntoView(false); }, 1500);
   }
