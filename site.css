@@ -276,6 +276,10 @@ h2.rv.in:after,.no-io h2.rv:after,
 .cform .field select option{color:#111}
 .cform .field input:focus,.cform .field textarea:focus,.cform .field select:focus{outline:0;border-bottom-color:#fff}
 .cform .btn-block{max-width:360px;margin:0 auto}
+/* Anfrageformular: Überschrift und leichter Kasten */
+.contact-sec .cform-title{margin:28px auto 0;font-size:22px;font-weight:500;line-height:1.35;letter-spacing:0;text-transform:none;text-align:center}
+.contact-sec .cform{margin-top:28px;padding:30px 20px 16px;border:1px solid rgba(255,255,255,.3);border-radius:16px;background:rgba(255,255,255,.05)}
+@media (min-width:760px){.contact-sec .cform-title{font-size:28px}.contact-sec .cform{max-width:640px;padding:44px 40px 24px}}
 .form-msg{margin-top:16px;font-size:13px;min-height:20px;text-align:center}
 .form-msg.ok{color:#a9d3ad}.form-msg.err{color:#e0a597}
 
@@ -637,7 +641,11 @@ h1,h2,h3,p,.btn,blockquote,.fh{overflow-wrap:break-word;word-wrap:break-word}
 /* Runde 9b: durchgehend Schwarz statt Braun */
 header.top.solid{background:rgba(4,5,9,.92)}
 .sticky-bar{background:rgba(4,5,9,.95)}
-.to-top,.wa-float{background:rgba(4,5,9,.85)}
+.wa-float{background:rgba(4,5,9,.85)}
+/* Hoch-Button: weiß, größer, weiter oben und weiter innen */
+.to-top{right:26px;bottom:124px;bottom:calc(124px + env(safe-area-inset-bottom));width:52px;height:52px;padding:0;background:#fff;color:#040509;border:1px solid rgba(4,5,9,.3);box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.to-top svg{display:block;width:24px;height:24px;margin:0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:760px){.to-top{right:40px;width:56px;height:56px}}
 .hero,.hero-media{background:var(--night)}
 .hero-media:after{background:radial-gradient(70% 45% at 50% 62%,rgba(60,130,255,.30),rgba(4,5,9,0) 70%),linear-gradient(180deg,rgba(4,5,9,.55) 0%,rgba(4,5,9,.35) 40%,rgba(4,5,9,.72) 80%,var(--page) 100%)}
 .light .btn-primary{box-shadow:0 14px 30px -16px rgba(10,20,50,.55),inset 0 1px 0 rgba(255,255,255,.10)}
